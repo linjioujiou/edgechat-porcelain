@@ -1,0 +1,575 @@
+/* ============================================================================
+ * Porcelain Deck — Centralized Design Tokens & Surface Craft for EdgeChat
+ * Derived from DESIGN.md (light + dark dual-appearance system)
+ * ============================================================================ */
+
+:root {
+  /* Palette — Light (Warm Porcelain) */
+  --pd-canvas: #f7f5f0;
+  --pd-surface: #ffffff;
+  --pd-bubble: #eceae5;
+  --pd-well: #efede8;
+  --pd-hairline: #dad7d0;
+  --pd-hairline-soft: #e6e3dd;
+  --pd-hairline-strong: #cfcbc3;
+  --pd-ink: #111111;
+  --pd-ink-hover: #262522;
+  --pd-text: #2b2a27;
+  --pd-secondary: #6e6c67;
+  --pd-tertiary: #a3a09a;
+  --pd-terracotta: #d9714e;
+
+  /* Pastel status chips (content color only) */
+  --pd-chip-butter: #f6e1a8;
+  --pd-chip-butter-ink: #7a5a12;
+  --pd-chip-sage: #dce5d4;
+  --pd-chip-sage-ink: #3f5a38;
+  --pd-chip-mist: #e1e2ec;
+  --pd-chip-mist-ink: #454a6b;
+  --pd-danger: #a83c2f;
+  --pd-danger-soft: #f6e4e0;
+
+  /* Typography */
+  --pd-font-serif: "New York", "Iowan Old Style", "Palatino Linotype", Georgia, "Songti SC", "STSong", "PingFang SC", serif;
+  --pd-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --pd-font-mono: "SF Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  /* Radii */
+  --pd-radius-chip: 5px;
+  --pd-radius-control: 14px;
+  --pd-radius-bubble: 22px;
+  --pd-radius-card: 26px;
+  --pd-radius-pill: 9999px;
+
+  /* Whisper-soft lift shadows (hairline does the work) */
+  --pd-shadow-card: 0 6px 18px rgba(17, 17, 17, 0.04);
+  --pd-shadow-float: 0 8px 24px rgba(17, 17, 17, 0.06);
+  --pd-shadow-subtle: 0 1px 2px rgba(17, 17, 17, 0.04);
+
+  /* Map onto EdgeChat global / site / auth / chat / admin tokens */
+  --font-sans: var(--pd-font-sans);
+  --bg: var(--pd-canvas);
+  --text: var(--pd-text);
+  --text-soft: var(--pd-secondary);
+  --text-faint: var(--pd-tertiary);
+  --line-soft: var(--pd-hairline-soft);
+
+  --site-brand: var(--pd-ink);
+  --site-brand-hover: var(--pd-ink-hover);
+  --site-brand-rgb: 17, 17, 17;
+  --site-secondary-rgb: 217, 113, 78;
+  --site-action-bg: var(--pd-ink);
+  --site-action-hover: var(--pd-ink-hover);
+  --site-action-pressed: #000000;
+  --site-action-solid: var(--pd-ink);
+  --site-action-border: var(--pd-ink);
+  --site-on-action: #f7f5f0;
+  --site-button-background: var(--pd-ink);
+  --site-background: var(--pd-canvas);
+  --site-link: var(--pd-ink);
+  --site-selected: var(--pd-well);
+  --site-avatar: var(--pd-well);
+
+  --warm: var(--pd-terracotta);
+  --warm-soft: var(--pd-chip-butter);
+  --cool: var(--pd-chip-mist-ink);
+  --cool-soft: var(--pd-chip-mist);
+  --success: var(--pd-chip-sage-ink);
+  --success-soft: var(--pd-chip-sage);
+  --danger: var(--pd-danger);
+  --danger-soft: var(--pd-danger-soft);
+
+  --surface-0: var(--pd-canvas);
+  --surface-1: var(--pd-surface);
+  --surface-2: var(--pd-surface);
+  --glass-bg: var(--pd-surface);
+  --glass-border: var(--pd-hairline);
+  --glass-shadow: var(--pd-shadow-card);
+  --glass-blur: 0px;
+  --blur-md: none;
+  --blur-lg: none;
+  --shadow-sm: var(--pd-shadow-subtle);
+  --shadow-lg: var(--pd-shadow-float);
+  --radius-window: var(--pd-radius-card);
+  --radius-panel: var(--pd-radius-bubble);
+  --radius-control: var(--pd-radius-control);
+  --radius-pill: var(--pd-radius-pill);
+
+  /* Auth tokens */
+  --auth-canvas: var(--pd-canvas);
+  --auth-tide: var(--pd-canvas);
+  --auth-ink: var(--pd-ink);
+  --auth-brand: var(--pd-terracotta);
+  --auth-muted: var(--pd-secondary);
+
+  /* Chat workspace tokens */
+  --chat-paper: var(--pd-surface);
+  --chat-canvas: var(--pd-canvas);
+  --chat-rail: var(--pd-well);
+  --chat-hover: rgba(17, 17, 17, 0.035);
+  --chat-selected: var(--pd-well);
+  --chat-pressed: #e5e2db;
+  --chat-outgoing: var(--pd-surface);
+  --chat-incoming: var(--pd-bubble);
+  --chat-ink: var(--pd-ink);
+  --chat-muted: var(--pd-secondary);
+  --chat-subtle: var(--pd-tertiary);
+  --chat-line: var(--pd-hairline);
+  --chat-line-soft: var(--pd-hairline-soft);
+  --chat-accent: var(--pd-ink);
+  --chat-accent-hover: var(--pd-ink-hover);
+  --chat-accent-pressed: #000000;
+  --chat-danger: var(--pd-danger);
+  --chat-danger-soft: var(--pd-danger-soft);
+  --chat-disabled: var(--pd-well);
+  --chat-online: var(--pd-terracotta);
+  --chat-scrollbar: rgba(110, 108, 103, 0.28);
+  --chat-scrim: rgba(17, 17, 17, 0.28);
+  --chat-shadow: var(--pd-shadow-card);
+  --chat-shadow-panel: var(--pd-shadow-float);
+  --chat-font: var(--pd-font-sans);
+  --chat-font-heading: var(--pd-font-serif);
+  --chat-control: 44px;
+  --chat-radius: 14px;
+
+  /* Admin tokens */
+  --admin-workspace: var(--pd-canvas);
+  --admin-panel: var(--pd-surface);
+  --admin-subtle: var(--pd-canvas);
+  --admin-active: var(--pd-well);
+  --admin-border: var(--pd-hairline-soft);
+  --admin-border-strong: var(--pd-hairline);
+  --admin-text: var(--pd-text);
+  --admin-muted: var(--pd-secondary);
+  --admin-faint: var(--pd-tertiary);
+  --admin-ink: var(--pd-ink);
+  --admin-ink-hover: var(--pd-ink-hover);
+  --admin-brand: var(--pd-ink);
+  --admin-selected: var(--pd-well);
+  --admin-green-bg: var(--pd-chip-sage);
+  --admin-green: var(--pd-chip-sage-ink);
+  --admin-green-hover: #2f4629;
+  --admin-focus: var(--pd-ink);
+  --admin-danger: var(--pd-danger);
+  --admin-danger-bg: var(--pd-danger-soft);
+  --admin-warning: var(--pd-chip-butter-ink);
+  --admin-warning-bg: var(--pd-chip-butter);
+  --admin-success: var(--pd-chip-sage-ink);
+  --admin-success-bg: var(--pd-chip-sage);
+  --admin-shadow: var(--pd-shadow-subtle);
+  --admin-shadow-raised: var(--pd-shadow-card);
+  --admin-font: var(--pd-font-sans);
+  --admin-font-mono: var(--pd-font-mono);
+  --admin-radius-panel: 20px;
+  --admin-radius-control: 12px;
+  --admin-radius-pill: 9999px;
+}
+
+/* ============================================================================
+ * Dark Mode — Warm Obsidian Porcelain (DESIGN.md dark tokens)
+ * ============================================================================ */
+:root[data-appearance="dark"] {
+  color-scheme: dark;
+
+  --pd-canvas: #161513;
+  --pd-surface: #211f1c;
+  --pd-bubble: #2b2926;
+  --pd-well: #2e2c29;
+  --pd-hairline: #3a3733;
+  --pd-hairline-soft: #302d2a;
+  --pd-hairline-strong: #49453f;
+  --pd-ink: #f4f2ed;
+  --pd-ink-hover: #ffffff;
+  --pd-text: #e2dfd8;
+  --pd-secondary: #9d9992;
+  --pd-tertiary: #6c6964;
+  --pd-terracotta: #d9714e;
+
+  --pd-chip-butter: #4a3e1e;
+  --pd-chip-butter-ink: #f1d58a;
+  --pd-chip-sage: #2f3a2b;
+  --pd-chip-sage-ink: #bfd3b5;
+  --pd-chip-mist: #2e3040;
+  --pd-chip-mist-ink: #c5c8e0;
+  --pd-danger: #e2786a;
+  --pd-danger-soft: rgba(226, 120, 106, 0.16);
+
+  --pd-shadow-card: 0 6px 18px rgba(0, 0, 0, 0.28);
+  --pd-shadow-float: 0 10px 28px rgba(0, 0, 0, 0.42);
+  --pd-shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.3);
+
+  --site-brand: var(--pd-ink);
+  --site-brand-hover: var(--pd-ink-hover);
+  --site-brand-rgb: 244, 242, 237;
+  --site-action-bg: var(--pd-ink);
+  --site-action-hover: var(--pd-ink-hover);
+  --site-action-pressed: #dbd7ce;
+  --site-action-solid: var(--pd-ink);
+  --site-action-border: var(--pd-ink);
+  --site-on-action: #161513;
+  --site-button-background: var(--pd-ink);
+  --site-background: var(--pd-canvas);
+  --site-link: var(--pd-ink);
+  --site-selected: var(--pd-well);
+  --site-avatar: var(--pd-well);
+
+  --bg: var(--pd-canvas);
+  --text: var(--pd-text);
+  --text-soft: var(--pd-secondary);
+  --text-faint: var(--pd-tertiary);
+  --line-soft: var(--pd-hairline-soft);
+  --surface-0: var(--pd-canvas);
+  --surface-1: var(--pd-surface);
+  --surface-2: var(--pd-surface);
+  --glass-bg: var(--pd-surface);
+  --glass-border: var(--pd-hairline);
+  --glass-shadow: var(--pd-shadow-card);
+
+  --auth-canvas: var(--pd-canvas);
+  --auth-tide: var(--pd-canvas);
+  --auth-ink: var(--pd-ink);
+  --auth-brand: var(--pd-terracotta);
+  --auth-muted: var(--pd-secondary);
+
+  --chat-paper: var(--pd-surface);
+  --chat-canvas: var(--pd-canvas);
+  --chat-rail: #1b1917;
+  --chat-hover: rgba(244, 242, 237, 0.05);
+  --chat-selected: var(--pd-well);
+  --chat-pressed: #393632;
+  --chat-outgoing: var(--pd-surface);
+  --chat-incoming: var(--pd-bubble);
+  --chat-ink: var(--pd-ink);
+  --chat-muted: var(--pd-secondary);
+  --chat-subtle: var(--pd-tertiary);
+  --chat-line: var(--pd-hairline);
+  --chat-line-soft: var(--pd-hairline-soft);
+  --chat-accent: var(--pd-ink);
+  --chat-accent-hover: var(--pd-ink-hover);
+  --chat-accent-pressed: #dbd7ce;
+  --chat-danger: var(--pd-danger);
+  --chat-danger-soft: var(--pd-danger-soft);
+  --chat-disabled: var(--pd-well);
+  --chat-online: var(--pd-terracotta);
+  --chat-scrollbar: rgba(157, 153, 146, 0.28);
+  --chat-scrim: rgba(0, 0, 0, 0.56);
+  --chat-shadow: var(--pd-shadow-card);
+  --chat-shadow-panel: var(--pd-shadow-float);
+
+  --night-paper: var(--pd-surface);
+  --night-hover: var(--pd-well);
+  --night-ink: var(--pd-ink);
+  --night-muted: var(--pd-secondary);
+  --night-subtle: var(--pd-tertiary);
+  --night-line: var(--pd-hairline);
+  --night-accent: var(--pd-ink);
+  --night-danger: var(--pd-danger);
+  --night-glass-bg: var(--pd-surface);
+  --night-glass-border: var(--pd-hairline);
+  --night-panel: var(--pd-surface);
+
+  --admin-workspace: var(--pd-canvas);
+  --admin-panel: var(--pd-surface);
+  --admin-subtle: #1b1917;
+  --admin-active: var(--pd-well);
+  --admin-border: var(--pd-hairline-soft);
+  --admin-border-strong: var(--pd-hairline);
+  --admin-text: var(--pd-text);
+  --admin-muted: var(--pd-secondary);
+  --admin-faint: var(--pd-tertiary);
+  --admin-ink: var(--pd-ink);
+  --admin-ink-hover: var(--pd-ink-hover);
+  --admin-brand: var(--pd-ink);
+  --admin-selected: var(--pd-well);
+  --admin-green-bg: var(--pd-chip-sage);
+  --admin-green: var(--pd-chip-sage-ink);
+  --admin-green-hover: #d3e5cb;
+  --admin-focus: var(--pd-ink);
+  --admin-danger: var(--pd-danger);
+  --admin-danger-bg: var(--pd-danger-soft);
+  --admin-warning: var(--pd-chip-butter-ink);
+  --admin-warning-bg: var(--pd-chip-butter);
+  --admin-success: var(--pd-chip-sage-ink);
+  --admin-success-bg: var(--pd-chip-sage);
+  --admin-shadow: var(--pd-shadow-subtle);
+  --admin-shadow-raised: var(--pd-shadow-card);
+}
+
+/* ============================================================================
+ * Canvas Discipline — Warm Porcelain Everywhere (No Blur Orbs / Frosted Noise)
+ * ============================================================================ */
+html,
+body {
+  background: var(--pd-canvas) !important;
+  color: var(--pd-text);
+  font-family: var(--pd-font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before,
+body::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* Replace decorative liquid-glass blur with crisp Porcelain Deck hairline cards */
+.glass,
+.liquid-glass {
+  background: var(--pd-surface) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid var(--pd-hairline) !important;
+  box-shadow: var(--pd-shadow-card) !important;
+  border-radius: var(--pd-radius-card) !important;
+}
+
+.glass::after,
+.liquid-glass::after {
+  display: none !important;
+}
+
+/* ============================================================================
+ * Shared UI Primitives — Porcelain Deck Pills, Surfaces, Inputs, Avatars
+ * ============================================================================ */
+.ui-surface {
+  border-radius: var(--pd-radius-card);
+  border: 1px solid var(--pd-hairline);
+  background: var(--pd-surface);
+  box-shadow: var(--pd-shadow-card);
+}
+
+.ui-surface--soft {
+  background: var(--pd-bubble);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.ui-button {
+  border-radius: var(--pd-radius-pill);
+  border: 1px solid var(--pd-ink);
+  background: var(--pd-ink);
+  color: var(--site-on-action);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transition: transform 140ms ease, background-color 140ms ease, border-color 140ms ease, opacity 140ms ease;
+}
+
+.ui-button:hover:not(:disabled) {
+  background: var(--pd-ink-hover);
+  border-color: var(--pd-ink-hover);
+}
+
+.ui-button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.ui-button--secondary {
+  background: var(--pd-surface);
+  border: 1px solid var(--pd-hairline-strong);
+  color: var(--pd-ink);
+}
+
+.ui-button--secondary:hover:not(:disabled) {
+  background: var(--pd-well);
+  border-color: var(--pd-hairline-strong);
+  color: var(--pd-ink);
+}
+
+.ui-button--ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--pd-secondary);
+}
+
+.ui-button--ghost:hover:not(:disabled) {
+  background: var(--pd-well);
+  color: var(--pd-ink);
+}
+
+.ui-button--destructive {
+  background: var(--pd-danger);
+  border-color: var(--pd-danger);
+  color: #ffffff;
+}
+
+.ui-button--destructive:hover:not(:disabled) {
+  opacity: 0.92;
+  background: var(--pd-danger);
+}
+
+.ui-input,
+.ui-textarea,
+select.ui-input {
+  border-radius: var(--pd-radius-control);
+  border: 1px solid var(--pd-hairline);
+  background: var(--pd-canvas);
+  color: var(--pd-ink);
+  box-shadow: none;
+}
+
+.ui-input:focus,
+.ui-textarea:focus,
+select.ui-input:focus {
+  border-color: var(--pd-ink);
+  background: var(--pd-surface);
+  box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.08);
+}
+
+:root[data-appearance="dark"] .ui-input:focus,
+:root[data-appearance="dark"] .ui-textarea:focus,
+:root[data-appearance="dark"] select.ui-input:focus {
+  box-shadow: 0 0 0 3px rgba(244, 242, 237, 0.12);
+}
+
+.ui-avatar {
+  border: 1px solid var(--pd-hairline);
+  background: var(--pd-well);
+  color: var(--pd-ink);
+  box-shadow: none;
+  font-weight: 600;
+}
+
+.ui-badge {
+  border-radius: var(--pd-radius-pill);
+  font-weight: 500;
+  font-size: 12px;
+  padding: 4px 10px;
+}
+
+.ui-badge--default,
+.ui-badge--secondary {
+  background: var(--pd-well);
+  color: var(--pd-secondary);
+  border-color: var(--pd-hairline-soft);
+}
+
+.ui-badge--success {
+  background: var(--pd-chip-sage);
+  color: var(--pd-chip-sage-ink);
+  border-color: transparent;
+}
+
+.ui-badge--warm {
+  background: var(--pd-chip-butter);
+  color: var(--pd-chip-butter-ink);
+  border-color: transparent;
+}
+
+.ui-badge--cool {
+  background: var(--pd-chip-mist);
+  color: var(--pd-chip-mist-ink);
+  border-color: transparent;
+}
+
+.ui-badge--danger {
+  background: var(--pd-danger-soft);
+  color: var(--pd-danger);
+  border-color: transparent;
+}
+
+/* ============================================================================
+ * Chat Workspace Craft — Porcelain Deck Hierarchy & Message Bubbles
+ * ============================================================================ */
+.chat-layout {
+  background: var(--pd-canvas) !important;
+  color: var(--pd-text);
+}
+
+.brand-title {
+  font-family: var(--pd-font-serif) !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.025em !important;
+  color: var(--pd-ink) !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-title::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--pd-terracotta);
+  flex-shrink: 0;
+}
+
+/* Selected rail & conversation items sit in a calm porcelain well (no colored accent bar) */
+.right-sidebar-action--current {
+  background: var(--pd-surface) !important;
+  color: var(--pd-ink) !important;
+  box-shadow: var(--pd-shadow-subtle), inset 0 0 0 1px var(--pd-hairline) !important;
+}
+
+.sidebar-item {
+  border-radius: 14px !important;
+}
+
+.sidebar-item--active,
+.sidebar-item--active:hover {
+  background: var(--pd-well) !important;
+  box-shadow: none !important;
+}
+
+.sidebar-unread-badge {
+  background: var(--pd-ink) !important;
+  color: var(--site-on-action) !important;
+}
+
+/* Incoming bubble: soft grey #ECEAE5, 22px radius, NO border, NO tail */
+.message-bubble {
+  border-radius: var(--pd-radius-bubble) !important;
+  background: var(--chat-incoming) !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 12px 16px 10px !important;
+  color: var(--pd-text);
+}
+
+/* Outgoing bubble: crisp white hairline card (Porcelain Deck signature contrast) */
+.message-row--own .message-bubble {
+  background: var(--chat-outgoing) !important;
+  border: 1px solid var(--pd-hairline) !important;
+  box-shadow: var(--pd-shadow-card) !important;
+  border-radius: var(--pd-radius-bubble) !important;
+  color: var(--pd-text);
+}
+
+.message-sender-name {
+  color: var(--pd-ink) !important;
+  font-weight: 600 !important;
+}
+
+.message-time {
+  color: var(--pd-tertiary) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================================
+ * Admin Dashboard Craft — Serif Figures, Hairline Cards, Pill Controls
+ * ============================================================================ */
+.admin-page h1,
+.admin-page h2,
+.admin-page .metric-card__value,
+.admin-page .admin-topbar__title {
+  font-family: var(--pd-font-serif);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--pd-ink);
+}
+
+.admin-page .ui-button {
+  border-radius: var(--pd-radius-pill);
+}
+
+.admin-page .admin-secondary-command,
+.admin-page .admin-icon-button {
+  border-radius: var(--pd-radius-pill);
+}
+
+.admin-page .admin-section,
+.admin-page .metric-card {
+  border-radius: 22px;
+  border: 1px solid var(--pd-hairline);
+  box-shadow: var(--pd-shadow-card);
+}

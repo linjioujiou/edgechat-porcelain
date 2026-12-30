@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
     <title>Edgechat</title>
     <meta name="description" content="Edgechat 团队沟通与协作空间" />
-    <meta name="theme-color" content="#fefdf8" />
+    <meta name="theme-color" content="#F7F5F0" />
     <script>
       // 首屏前定外观，避免夜间用户先看到一帧浅色；逻辑与 src/appearance.ts 保持一致。
       {
@@ -17,7 +17,7 @@
           (appearance !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
         document.documentElement.dataset.appearance = dark ? 'dark' : 'light';
         document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
-        if (dark) document.querySelector('meta[name="theme-color"]').content = '#000000';
+        if (dark) document.querySelector('meta[name="theme-color"]').content = '#161513';
       }
     </script>
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />

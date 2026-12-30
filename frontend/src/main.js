@@ -16,6 +16,7 @@ import './styles/ui.css';
 import './styles/color-themes.css';
 import './styles/visual-effects.css';
 import './styles/appearance.css';
+import './styles/porcelain-deck.css';
 import { initLiquidGlass } from './liquid-glass.ts';
 import { initVisualEffects } from './visual-effects.ts';
 import { initAppearance } from './appearance.ts';
