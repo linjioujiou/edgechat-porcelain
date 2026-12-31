@@ -468,168 +468,141 @@ select.ui-input:focus {
 }
 
 /* ============================================================================
- * Chat Workspace Craft — Porcelain Deck Hierarchy, Alignment & Message Bubbles
+ * Chat Workspace Craft — Pure Surface/Color/Type Tokens (Preserves Native Layout)
  * ============================================================================ */
 .chat-layout {
-  background: var(--pd-canvas) !important;
+  background: var(--pd-canvas);
   color: var(--pd-text);
 }
 
-/* Align sidebar header & room header on one continuous 72px horizontal baseline (desktop only; mobile uses safe-area height) */
-@media (min-width: 961px) {
-  .sidebar-header,
-  .chat-header {
-    height: 72px !important;
-    min-height: 72px !important;
-    padding: 0 20px !important;
-    border-bottom: 1px solid var(--pd-hairline-soft) !important;
-    background: var(--pd-surface) !important;
-    display: flex;
-    align-items: center;
-  }
-
-  .chat-header {
-    padding: 0 24px !important;
-  }
+.sidebar-header,
+.chat-header {
+  border-bottom: 1px solid var(--pd-hairline-soft);
+  background: var(--pd-surface);
 }
 
 .brand-title {
-  font-family: var(--pd-font-serif) !important;
-  font-weight: 500 !important;
-  font-size: 22px !important;
-  line-height: 1 !important;
-  letter-spacing: -0.025em !important;
-  color: var(--pd-ink) !important;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+  font-family: var(--pd-font-serif);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--pd-ink);
 }
 
-.sidebar-list-heading {
-  padding: 14px 20px 10px !important;
-}
-
-/* Selected rail & conversation items sit in a calm porcelain well (no colored accent bar) */
+/* Selected rail & conversation items sit in a calm porcelain well */
 .right-sidebar-action--current {
-  background: var(--pd-surface) !important;
-  color: var(--pd-ink) !important;
-  box-shadow: var(--pd-shadow-subtle), inset 0 0 0 1px var(--pd-hairline) !important;
-}
-
-.sidebar-list {
-  padding: 4px 10px 12px;
-}
-
-.sidebar-item {
-  border-radius: 14px !important;
-  padding: 11px 12px !important;
-  margin-bottom: 2px;
+  background: var(--pd-surface);
+  color: var(--pd-ink);
+  box-shadow: var(--pd-shadow-subtle), inset 0 0 0 1px var(--pd-hairline);
 }
 
 .sidebar-item--active,
 .sidebar-item--active:hover {
-  background: var(--pd-well) !important;
-  box-shadow: none !important;
+  background: var(--pd-well);
+  box-shadow: none;
 }
 
 .sidebar-unread-badge {
-  background: var(--pd-ink) !important;
-  color: var(--site-on-action) !important;
+  background: var(--pd-ink);
+  color: var(--site-on-action);
 }
 
-/* Incoming bubble: soft grey #ECEAE5, 22px radius, NO border, NO tail */
+/* Incoming bubble: soft grey #ECEAE5, borderless; Outgoing: white hairline card.
+ * Never override padding so MessageRow's attachment & timestamp layout stays aligned. */
 .message-bubble {
-  border-radius: var(--pd-radius-bubble) !important;
-  background: var(--chat-incoming) !important;
-  border: none !important;
-  box-shadow: none !important;
-  padding: 12px 16px 10px !important;
+  background: var(--chat-incoming);
+  border: none;
+  box-shadow: none;
   color: var(--pd-text);
 }
 
-/* Outgoing bubble: crisp white hairline card (Porcelain Deck signature contrast) */
 .message-row--own .message-bubble {
-  background: var(--chat-outgoing) !important;
-  border: 1px solid var(--pd-hairline) !important;
-  box-shadow: var(--pd-shadow-card) !important;
-  border-radius: var(--pd-radius-bubble) !important;
+  background: var(--chat-outgoing);
+  border: 1px solid var(--pd-hairline);
+  box-shadow: var(--pd-shadow-card);
   color: var(--pd-text);
 }
 
 .message-sender-name {
-  color: var(--pd-ink) !important;
-  font-weight: 600 !important;
+  color: var(--pd-ink);
+  font-weight: 600;
 }
 
 .message-time {
-  color: var(--pd-tertiary) !important;
+  color: var(--pd-tertiary);
   font-variant-numeric: tabular-nums;
 }
 
 /* ============================================================================
- * Admin Dashboard Craft — Strict Visual Alignment, Serif Figures, Hairline Cards
+ * Settings Page — Warm Porcelain Surface + Safe-Area Mobile Alignment
+ * ============================================================================ */
+.settings-page {
+  background: var(--pd-canvas);
+}
+
+.settings-container {
+  background: var(--pd-surface);
+  border: 1px solid var(--pd-hairline);
+  box-shadow: var(--pd-shadow-card);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.settings-header__left h1 {
+  font-family: var(--pd-font-serif);
+  font-weight: 500;
+  color: var(--pd-ink);
+}
+
+@media (max-width: 640px) {
+  .settings-page {
+    min-height: 100dvh;
+    align-items: flex-start;
+    padding: max(14px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  }
+
+  .settings-container {
+    padding: 18px 16px;
+    border-radius: 20px;
+  }
+
+  .settings-header {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
+
+/* ============================================================================
+ * Admin Dashboard Craft — Pure Porcelain Theme (Preserves Original Responsive Grid)
  * ============================================================================ */
 .admin-page {
   background: var(--pd-canvas);
 }
 
-/* Continuous 64px top hairline across sidebar brand row and main topbar */
 .admin-sidebar__brand-row {
-  height: var(--admin-topbar-height);
-  min-height: var(--admin-topbar-height);
   border-block-end: 1px solid var(--pd-hairline-soft);
-  padding-inline: 20px;
 }
 
 .admin-brand {
   font-family: var(--pd-font-serif);
-  font-size: 1.2rem;
   font-weight: 500;
   letter-spacing: -0.02em;
   color: var(--pd-ink);
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
 }
 
 .admin-topbar {
-  height: var(--admin-topbar-height);
-  min-height: var(--admin-topbar-height);
   border-block-end: 1px solid var(--pd-hairline-soft);
-  padding-inline: 28px;
 }
 
-.admin-topbar__title h1 {
+.admin-topbar__title h1,
+.admin-page .admin-section__heading h1,
+.admin-page .admin-section__heading h2,
+.admin-page .admin-panel__header h2 {
   font-family: var(--pd-font-serif);
-  font-size: 1.125rem;
   font-weight: 500;
   letter-spacing: -0.015em;
   color: var(--pd-ink);
 }
 
-/* Uniform 40px circular & pill controls in topbar */
-.admin-icon-button {
-  width: 40px;
-  height: 40px;
-  border-radius: var(--pd-radius-pill);
-  border: 1px solid var(--pd-hairline);
-  background: var(--pd-surface);
-  color: var(--pd-ink);
-}
-
-.admin-topbar__settings,
-.admin-secondary-command {
-  height: 40px;
-  min-height: 40px;
-  padding-inline: 16px;
-  border-radius: var(--pd-radius-pill);
-  border: 1px solid var(--pd-hairline-strong);
-  background: var(--pd-surface);
-  color: var(--pd-ink);
-  font-weight: 500;
-}
-
-/* Clean Porcelain well for active sidebar nav items (no hard left bar) */
 .admin-nav-item--active {
   background: var(--pd-well);
   color: var(--pd-ink);
@@ -640,7 +613,6 @@ select.ui-input:focus {
   display: none;
 }
 
-/* Never put card chrome on .admin-section (layout wrapper) — avoid nested cards! */
 .admin-page .admin-section {
   border: none;
   border-radius: 0;
@@ -648,37 +620,13 @@ select.ui-input:focus {
   background: transparent;
 }
 
-.admin-page .admin-section__heading h1,
-.admin-page .admin-section__heading h2,
-.admin-page .admin-panel__header h2 {
-  font-family: var(--pd-font-serif);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  color: var(--pd-ink);
-}
-
-.admin-page .admin-panel__header {
-  min-height: 64px;
-  padding: 16px 24px;
-  border-block-end: 1px solid var(--pd-hairline-soft);
-}
-
-/* Align all dashboard cards & metrics cleanly */
-.admin-dashboard {
-  gap: 20px;
-}
-
-.admin-dashboard__metrics {
-  gap: 16px;
-}
-
 .admin-dashboard-metric,
-.admin-page .admin-metric-card.ui-surface {
-  min-height: 118px;
-  padding: 20px 22px;
-  align-items: center;
+.admin-page .admin-metric-card.ui-surface,
+.admin-panel,
+.admin-page .panel.ui-surface,
+.admin-page .admin-update-panel.ui-surface {
   border: 1px solid var(--pd-hairline);
-  border-radius: 22px;
+  border-radius: 18px;
   background: var(--pd-surface);
   box-shadow: var(--pd-shadow-card);
 }
@@ -686,223 +634,50 @@ select.ui-input:focus {
 .admin-dashboard-metric strong,
 .admin-page .admin-metric-card strong {
   font-family: var(--pd-font-serif);
-  font-size: 2.25rem;
   font-weight: 400;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
   color: var(--pd-ink);
 }
 
-/* Equal-height alignment for Quick Links & Site Status cards */
 .admin-dashboard__body {
-  gap: 20px;
   align-items: stretch;
 }
 
-.admin-panel,
-.admin-page .panel.ui-surface,
-.admin-page .admin-update-panel.ui-surface {
-  border: 1px solid var(--pd-hairline);
-  border-radius: 22px;
-  background: var(--pd-surface);
-  box-shadow: var(--pd-shadow-card);
-}
-
-/* Calm circular neutral icon wells instead of bright green tiles */
 .admin-icon-tile {
-  width: 40px;
-  height: 40px;
   border-radius: 50%;
   background: var(--pd-well);
   color: var(--pd-ink);
 }
 
-.admin-quick-grid {
-  padding: 8px 12px;
-}
-
-.admin-quick-link {
-  min-height: 64px;
-  padding: 12px 14px;
-  border-radius: 14px;
-  gap: 14px;
-}
-
-.admin-status-list {
-  padding: 4px 24px 8px;
-}
-
-.admin-status-list__item {
-  min-height: 76px;
-  padding-block: 14px;
-  gap: 14px;
-  border-block-end: 1px solid var(--pd-hairline-soft);
-}
-
-.admin-page .ui-button {
+.admin-page .ui-button,
+.admin-secondary-command,
+.admin-icon-button,
+.admin-topbar__settings {
   border-radius: var(--pd-radius-pill);
 }
 
 @media (max-width: 56rem) {
-  .admin-topbar {
-    min-height: 52px;
-    height: auto;
-    padding-inline: 16px;
-  }
-
   .admin-sidebar__brand-row {
-    min-height: 52px;
-    height: auto;
-    padding-inline: 16px;
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .admin-sidebar__body {
+    top: calc(60px + env(safe-area-inset-top));
+    max-height: calc(100dvh - 60px - env(safe-area-inset-top));
   }
 }
 
-/* ============================================================================
- * Mobile & Android Compact Rhythm — Prevent Vertical Over-Stretching
- * ============================================================================ */
-@media (max-width: 960px) {
-  .sidebar-header,
-  .chat-header {
-    min-height: 56px;
-    border-bottom: 1px solid var(--pd-hairline-soft) !important;
-    background: var(--pd-surface) !important;
-  }
-
-  .sidebar-list-heading {
-    padding: 10px 16px 6px !important;
-  }
-
-  .sidebar-list {
-    padding: 2px 8px 10px;
-  }
-
-  .sidebar-item {
-    min-height: 62px !important;
-    padding: 9px 12px !important;
-    margin-bottom: 2px;
-  }
-
-  .message-row {
-    margin-bottom: 10px !important;
-  }
-
-  .message-bubble {
-    padding: 9px 13px 8px !important;
-    border-radius: 18px !important;
-  }
-
-  .message-row--own .message-bubble {
-    border-radius: 18px !important;
-  }
-
-  .message-composer {
-    padding: 10px 12px max(10px, env(safe-area-inset-bottom)) !important;
-  }
-}
-
-@media (max-width: 640px) {
-  .ui-surface {
-    border-radius: 18px;
-  }
-
-  .ui-surface--default {
-    padding: 14px;
-  }
-
-  .ui-surface--loose {
-    padding: 16px;
-  }
-
-  .settings-page {
-    padding: 12px !important;
-  }
-
-  .settings-container {
-    padding: 16px !important;
-    gap: 14px !important;
-  }
-
-  .admin-content {
-    padding: 14px 12px 24px !important;
-  }
-
-  .admin-dashboard {
-    gap: 12px;
-  }
-
-  .admin-dashboard__metrics {
-    gap: 10px;
-  }
-
+@media (max-width: 40rem) {
   .admin-dashboard-metric,
   .admin-page .admin-metric-card.ui-surface {
-    min-height: 78px !important;
-    padding: 14px 16px !important;
-    border-radius: 16px;
-  }
-
-  .admin-dashboard-metric strong,
-  .admin-page .admin-metric-card strong {
-    font-size: 1.65rem;
-  }
-
-  .admin-dashboard__body {
-    gap: 12px;
-  }
-
-  .admin-panel,
-  .admin-page .panel.ui-surface,
-  .admin-page .admin-update-panel.ui-surface {
-    border-radius: 18px;
-  }
-
-  .admin-page .admin-panel__header {
-    min-height: 48px;
-    padding: 12px 16px;
+    min-height: 84px;
+    padding: 14px 16px;
   }
 
   .admin-quick-link {
-    min-height: 52px !important;
-    padding: 10px 12px !important;
-  }
-
-  .admin-status-list {
-    padding: 2px 16px 4px;
+    min-height: 54px;
   }
 
   .admin-status-list__item {
-    min-height: 56px !important;
-    padding-block: 10px !important;
-  }
-
-  .pd-deck-card {
-    padding: 24px 20px 22px !important;
-    border-radius: 22px !important;
-  }
-
-  .pd-emblem {
-    width: 48px !important;
-    height: 48px !important;
-    margin-bottom: 16px !important;
-  }
-
-  .welcome-text {
-    font-size: 26px !important;
-  }
-
-  .title-group {
-    margin-bottom: 18px !important;
-  }
-
-  .login-form {
-    gap: 11px !important;
-  }
-
-  .login-input {
-    height: 46px !important;
-  }
-
-  .login-btn {
-    height: 48px !important;
+    min-height: 60px;
   }
 }
