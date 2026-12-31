@@ -171,13 +171,14 @@ app.post('/api/auth/login', async (c) => {
     return errorResponse('请输入用户名和密码');
   }
 
+  const persistent = payload.rememberMe !== false;
   await verifyLoginSecurity(c.env, c.req.raw, payload.turnstileToken);
-  const session = await loginWithPassword(c.env, username, password, c.req.raw);
+  const session = await loginWithPassword(c.env, username, password, c.req.raw, { persistent });
   if (!session) {
     return errorResponse('账号或密码错误', 401);
   }
 
-  c.header('Set-Cookie', sessionCookie(c.req.raw, session.token));
+  c.header('Set-Cookie', sessionCookie(c.req.raw, session.token, { persistent }));
   return c.json({
     token: session.token,
     session
@@ -192,7 +193,7 @@ registerLoginNetworkRoutes(app);
 
 app.get('/api/auth/session', async (c) => {
   const session = c.get('session');
-  c.header('Set-Cookie', sessionCookie(c.req.raw, session.token));
+  c.header('Set-Cookie', sessionCookie(c.req.raw, session.token, { persistent: session.persistent !== false }));
   return c.json({ session });
 });
 

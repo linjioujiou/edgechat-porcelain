@@ -2,6 +2,7 @@ import { authorizationFromRow } from './rbac/authorization.ts';
 const encoder = new TextEncoder();
 
 export const SESSION_TTL_SECONDS = 60 * 60 * 24 * 30;
+export const EPHEMERAL_SESSION_TTL_SECONDS = 60 * 60 * 24;
 
 function toBase64Url(bytes) {
   const binary = Array.from(bytes, (byte) => String.fromCharCode(byte)).join('');
@@ -97,8 +98,9 @@ export async function putSession(env, session, { ttlSeconds = SESSION_TTL_SECOND
   });
 }
 
-export async function createSession(env, user, { loginProbeId = '' } = {}) {
+export async function createSession(env, user, { loginProbeId = '', persistent = true } = {}) {
   const token = toBase64Url(crypto.getRandomValues(new Uint8Array(32)));
+  const isPersistent = persistent !== false;
   const session = {
     token,
     userId: Number(user.id),
@@ -109,10 +111,13 @@ export async function createSession(env, user, { loginProbeId = '' } = {}) {
     isAdmin: isAdminUser(env, user),
     ...authorizationFromRow(user),
     sessionVersion: toSessionVersion(user.session_version),
+    persistent: isPersistent,
     ...(loginProbeId ? { loginProbeId } : {})
   };
 
-  await putSession(env, session);
+  await putSession(env, session, {
+    ttlSeconds: isPersistent ? SESSION_TTL_SECONDS : EPHEMERAL_SESSION_TTL_SECONDS
+  });
 
   return session;
 }

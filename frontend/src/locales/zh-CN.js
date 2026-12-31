@@ -78,6 +78,7 @@ export default {
   'auth.confirmPassword': '确认密码',
   'auth.signingIn': '登录中...',
   'auth.signIn': '登录',
+  'auth.rememberMe': '保持登录状态（30 天）',
   'auth.validatingInvite': '正在验证注册链接...',
   'auth.invitationNote': '邀请说明：{note}',
   'auth.registering': '注册中...',

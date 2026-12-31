@@ -172,6 +172,7 @@ export default {
   "auth.confirmPassword": "確認密碼",
   "auth.signingIn": "登錄中...",
   "auth.signIn": "登錄",
+  "auth.rememberMe": "保持登入狀態（30 天）",
   "auth.validatingInvite": "正在驗證註冊鏈接...",
   "auth.invitationNote": "邀請說明：{note}",
   "auth.registering": "註冊中...",

@@ -102,7 +102,7 @@ async function initializeSession() {
     const payload = await api.session();
     state.session = payload.session;
     state.token = payload.session.token;
-    setStoredToken(state.token);
+    setStoredToken(state.token, { persistent: payload.session?.persistent !== false });
     collectLoginNetwork(payload.session);
   } catch {
     clearAuthState();
@@ -116,7 +116,7 @@ async function login(credentials) {
   state.token = payload.token;
   state.session = payload.session;
   state.ready = true;
-  setStoredToken(payload.token);
+  setStoredToken(payload.token, { persistent: credentials?.rememberMe !== false });
   collectLoginNetwork(payload.session);
 }
 

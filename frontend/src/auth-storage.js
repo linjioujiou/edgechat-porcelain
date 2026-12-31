@@ -9,48 +9,66 @@ function canUseLocalStorage() {
   return typeof localStorage !== 'undefined';
 }
 
-export function getStoredToken() {
-  if (!canUseLocalStorage()) {
-    return '';
-  }
-
-  const primaryToken = localStorage.getItem(PRIMARY_AUTH_KEY) || '';
-  if (primaryToken) {
-    return primaryToken;
-  }
-
-  const legacyToken = localStorage.getItem(LEGACY_AUTH_KEY) || '';
-  if (!legacyToken) {
-    return '';
-  }
-
-  localStorage.setItem(PRIMARY_AUTH_KEY, legacyToken);
-  localStorage.removeItem(LEGACY_AUTH_KEY);
-  return legacyToken;
+function canUseSessionStorage() {
+  return typeof sessionStorage !== 'undefined';
 }
 
-export function setStoredToken(token) {
-  if (!canUseLocalStorage()) {
-    return;
+export function getStoredToken() {
+  if (canUseLocalStorage()) {
+    const primaryToken = localStorage.getItem(PRIMARY_AUTH_KEY) || '';
+    if (primaryToken) {
+      return primaryToken;
+    }
+
+    const legacyToken = localStorage.getItem(LEGACY_AUTH_KEY) || '';
+    if (legacyToken) {
+      localStorage.setItem(PRIMARY_AUTH_KEY, legacyToken);
+      localStorage.removeItem(LEGACY_AUTH_KEY);
+      return legacyToken;
+    }
   }
 
+  if (canUseSessionStorage()) {
+    return sessionStorage.getItem(PRIMARY_AUTH_KEY) || '';
+  }
+
+  return '';
+}
+
+export function setStoredToken(token, { persistent = true } = {}) {
   const cleanToken = String(token || '').trim();
   if (!cleanToken) {
     clearStoredToken();
     return;
   }
 
-  localStorage.setItem(PRIMARY_AUTH_KEY, cleanToken);
-  localStorage.removeItem(LEGACY_AUTH_KEY);
+  if (persistent) {
+    if (canUseLocalStorage()) {
+      localStorage.setItem(PRIMARY_AUTH_KEY, cleanToken);
+      localStorage.removeItem(LEGACY_AUTH_KEY);
+    }
+    if (canUseSessionStorage()) {
+      sessionStorage.removeItem(PRIMARY_AUTH_KEY);
+    }
+  } else {
+    if (canUseSessionStorage()) {
+      sessionStorage.setItem(PRIMARY_AUTH_KEY, cleanToken);
+    }
+    if (canUseLocalStorage()) {
+      localStorage.removeItem(PRIMARY_AUTH_KEY);
+      localStorage.removeItem(LEGACY_AUTH_KEY);
+    }
+  }
 }
 
 export function clearStoredToken() {
-  if (!canUseLocalStorage()) {
-    return;
+  if (canUseLocalStorage()) {
+    localStorage.removeItem(PRIMARY_AUTH_KEY);
+    localStorage.removeItem(LEGACY_AUTH_KEY);
   }
-
-  localStorage.removeItem(PRIMARY_AUTH_KEY);
-  localStorage.removeItem(LEGACY_AUTH_KEY);
+  if (canUseSessionStorage()) {
+    sessionStorage.removeItem(PRIMARY_AUTH_KEY);
+  }
 }
 
 export function dispatchAuthInvalid(message) {

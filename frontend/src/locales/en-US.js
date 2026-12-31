@@ -99,6 +99,7 @@ export default {
   'auth.confirmPassword': 'Confirm password',
   'auth.signingIn': 'Signing in...',
   'auth.signIn': 'Sign in',
+  'auth.rememberMe': 'Keep me signed in (30 days)',
   'auth.validatingInvite': 'Validating invitation link...',
   'auth.invitationNote': 'Invitation note: {note}',
   'auth.registering': 'Creating account...',

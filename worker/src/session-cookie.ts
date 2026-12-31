@@ -10,9 +10,13 @@ export function cookieToken(request: Request) {
     .map((part) => part.trim()).find((part) => part.startsWith(name))?.slice(name.length) || '';
 }
 
-export function sessionCookie(request: Request, token: string) {
+export function sessionCookie(request: Request, token: string, { persistent = true } = {}) {
   const secure = new URL(request.url).protocol === 'https:' ? '; Secure' : '';
-  return `${cookieName(request)}=${token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${token ? SESSION_TTL_SECONDS : 0}${secure}`;
+  if (!token) {
+    return `${cookieName(request)}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0${secure}`;
+  }
+  const maxAge = persistent ? `; Max-Age=${SESSION_TTL_SECONDS}` : '';
+  return `${cookieName(request)}=${token}; Path=/; HttpOnly; SameSite=Lax${maxAge}${secure}`;
 }
 
 export function extractSessionToken(request: Request) {

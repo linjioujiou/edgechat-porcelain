@@ -22,7 +22,8 @@ const verification = ref(null);
 const form = reactive({
   serverOrigin: getStoredNativeServerOrigin() || 'https://chat.991780.xyz',
   username: '',
-  password: ''
+  password: '',
+  rememberMe: true
 });
 const registered = computed(() => route.query.registered === '1');
 
@@ -128,6 +129,18 @@ async function submit(event) {
                 type="password"
               />
             </div>
+
+            <input type="hidden" name="rememberMePresent" value="1" />
+            <label class="remember-row">
+              <input
+                v-model="form.rememberMe"
+                class="remember-checkbox"
+                name="rememberMe"
+                type="checkbox"
+                value="1"
+              />
+              <span>{{ t('auth.rememberMe') }}</span>
+            </label>
 
             <LoginVerification ref="verification" />
             <button class="login-btn" :disabled="loading" type="submit">
@@ -301,6 +314,27 @@ async function submit(event) {
   border-color: var(--pd-ink, #111111);
   background: var(--pd-surface, #ffffff);
   box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.08);
+}
+
+.remember-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 2px 2px 0;
+  color: var(--pd-secondary, #6e6c67);
+  font-size: 14px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.remember-checkbox {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--pd-ink, #111111);
+  cursor: pointer;
+  flex-shrink: 0;
 }
 
 .login-btn {
