@@ -18,6 +18,9 @@ export class UserInbox {
     this.state = state;
     this.env = env;
     this.connections = new Set(state.getWebSockets());
+    if (typeof state.setWebSocketAutoResponse === 'function' && typeof WebSocketRequestResponsePair === 'function') {
+      state.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong'));
+    }
   }
 
   async broadcast(packet) {

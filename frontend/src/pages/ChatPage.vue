@@ -161,7 +161,7 @@ function handleRoomAccessRevoked(room) {
 const {
   messages, pinnedMessage, highlightedMessageId, loading, refreshing, refreshFailed, wsStatus, composerText, pendingAttachments, sending,
   messagesEl,
-	  loadMessages, activateRoom, deactivateRoom, pauseRoom, disconnectSocket, sendMessage, sendVoiceMessage, deleteMessage,
+	  loadMessages, activateRoom, deactivateRoom, pauseRoom, reconnectSocket, disconnectSocket, sendMessage, sendVoiceMessage, deleteMessage,
 	  pinMessage, unpinMessage, revealPinnedMessage,
 	  revealMessage,
   uploadAttachment, clearAttachment, retryAttachment, retryMessage, loadOlder
@@ -180,7 +180,7 @@ const voiceCall = useVoiceCall({ userId: session.value?.userId, error,
 });
 const callState = voiceCall.state;
 const callMode = voiceCall.mode;
-const { connectUnreadInbox, disconnectUnreadInbox } = useUnreadInbox({
+const { connectUnreadInbox, reconnectUnreadInbox, disconnectUnreadInbox } = useUnreadInbox({
   activeRoom: inboxActiveRoom,
   markConversationRead,
   applyConversationActivity,
@@ -480,11 +480,63 @@ async function copySelectedMessage() {
 	}
 }
 
+let lastResumeSyncAt = 0;
+let fallbackSyncTimer = null;
+
+function syncRealtimeState(force = false) {
+  if (isDemoMode || !session.value?.userId) return;
+  const now = Date.now();
+  if (!force && now - lastResumeSyncAt < 1500) return;
+  lastResumeSyncAt = now;
+  reconnectUnreadInbox();
+  if (!isContactsView.value && activeRoom.value) {
+    reconnectSocket();
+    void loadMessages();
+  }
+  void refreshSidebar();
+}
+
+function handleVisibilityChange() {
+  if (document.visibilityState === 'visible') {
+    syncNotificationPermission();
+    syncRealtimeState();
+  }
+}
+
+function handleNetworkOnline() {
+  syncRealtimeState(true);
+}
+
+function handlePageShow(event) {
+  if (event?.persisted || document.visibilityState === 'visible') {
+    syncRealtimeState();
+  }
+}
+
+function handleWindowFocus() {
+  syncNotificationPermission();
+  syncRealtimeState();
+}
+
 onMounted(() => {
   window.addEventListener('pagehide', voiceCall.hangup);
   startViewportSync();
-  window.addEventListener('focus', syncNotificationPermission);
+  window.addEventListener('focus', handleWindowFocus);
+  document.addEventListener('visibilitychange', handleVisibilityChange);
+  window.addEventListener('online', handleNetworkOnline);
+  window.addEventListener('pageshow', handlePageShow);
   window.addEventListener(NATIVE_ROOM_OPEN_EVENT, openNativeRoom);
+  if (!isDemoMode) {
+    fallbackSyncTimer = window.setInterval(() => {
+      if (document.visibilityState !== 'visible' || !session.value?.userId) return;
+      if (!isContactsView.value && activeRoom.value && !wsConnected.value) {
+        reconnectUnreadInbox();
+        reconnectSocket();
+        void loadMessages();
+        void refreshSidebar();
+      }
+    }, 15000);
+  }
   void bootstrap().then(() => {
     nativeRoomNavigationReady = true;
     connectUnreadInbox();
@@ -498,8 +550,15 @@ onBeforeUnmount(() => {
   closeUserProfile();
   cancelMessageLongPress();
   nativeRoomNavigationReady = false;
-  window.removeEventListener('focus', syncNotificationPermission);
+  window.removeEventListener('focus', handleWindowFocus);
+  document.removeEventListener('visibilitychange', handleVisibilityChange);
+  window.removeEventListener('online', handleNetworkOnline);
+  window.removeEventListener('pageshow', handlePageShow);
   window.removeEventListener(NATIVE_ROOM_OPEN_EVENT, openNativeRoom);
+  if (fallbackSyncTimer !== null) {
+    clearInterval(fallbackSyncTimer);
+    fallbackSyncTimer = null;
+  }
   clearInAppNotifications();
   disconnectUnreadInbox();
   disconnectSocket();

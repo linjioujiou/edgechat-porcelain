@@ -1,5 +1,6 @@
 import api from "../api.js";
 import { createRealtimeSession } from "../realtime-session.js";
+import { isDemoMode } from "../runtime.js";
 import { connectInboxSocket } from "../ws.js";
 
 export function useUnreadInbox({
@@ -24,6 +25,8 @@ export function useUnreadInbox({
 	}
 
 	const inboxSession = createRealtimeSession({
+		heartbeatIntervalMs: isDemoMode ? 0 : 25000,
+		pongTimeoutMs: 10000,
 		openConnection(_params, handlers) {
 			return openInboxConnection(handlers);
 		},
@@ -70,8 +73,17 @@ export function useUnreadInbox({
 		inboxSession.connect("inbox");
 	}
 
+	function reconnectUnreadInbox() {
+		if (!inboxSession.isOpenFor("inbox")) {
+			inboxSession.connect("inbox");
+			return;
+		}
+		inboxSession.reconnectNow();
+	}
+
 	return {
 		connectUnreadInbox,
+		reconnectUnreadInbox,
 		disconnectUnreadInbox: inboxSession.disconnect,
 	};
 }

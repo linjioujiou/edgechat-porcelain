@@ -39,6 +39,8 @@ export function createRealtimeSession({
 	shouldReconnect = shouldReconnectByDefault,
 	reconnectDelays = DEFAULT_RECONNECT_DELAYS,
 	parseFrame = parseRealtimeFrame,
+	heartbeatIntervalMs = 0,
+	pongTimeoutMs = 10000,
 }) {
 	let activeSocket = null;
 	let activeKey = "";
@@ -48,8 +50,61 @@ export function createRealtimeSession({
 	let reconnectTimer = null;
 	let reconnectAttempt = 0;
 	let desiredConnection = null;
+	let hasOpenedCurrentKey = false;
+	let heartbeatTimer = null;
+	let pongTimer = null;
 	const intentionallyClosingSockets = new WeakSet();
 	const deferredCloseSockets = new Set();
+
+	function clearHeartbeatTimers() {
+		if (heartbeatTimer !== null) {
+			clearInterval(heartbeatTimer);
+			heartbeatTimer = null;
+		}
+		if (pongTimer !== null) {
+			clearTimeout(pongTimer);
+			pongTimer = null;
+		}
+	}
+
+	function startHeartbeat(socket, generation) {
+		clearHeartbeatTimers();
+		if (!heartbeatIntervalMs || heartbeatIntervalMs <= 0) {
+			return;
+		}
+		heartbeatTimer = setInterval(() => {
+			if (generation !== connectionGeneration || socket !== activeSocket || !isSocketOpen(socket)) {
+				clearHeartbeatTimers();
+				return;
+			}
+			try {
+				socket.send("ping");
+			} catch {
+				clearHeartbeatTimers();
+				if (desiredConnection && generation === connectionGeneration) {
+					startConnection(desiredConnection.key, desiredConnection.params, true);
+				}
+				return;
+			}
+			if (pongTimer !== null) clearTimeout(pongTimer);
+			pongTimer = setTimeout(() => {
+				pongTimer = null;
+				if (generation !== connectionGeneration || socket !== activeSocket) {
+					return;
+				}
+				// Zombie half-open socket detected (no pong); force clean reconnect.
+				clearHeartbeatTimers();
+				markSocketForClose(socket);
+				activeSocket = null;
+				activeKey = "";
+				if (desiredConnection) {
+					startConnection(desiredConnection.key, desiredConnection.params, true);
+				}
+			}, pongTimeoutMs);
+			pongTimer?.unref?.();
+		}, heartbeatIntervalMs);
+		heartbeatTimer?.unref?.();
+	}
 
 	function emitStatus(event) {
 		onStatus?.(event);
@@ -130,13 +185,16 @@ export function createRealtimeSession({
 		}
 
 		if (event.status === "open") {
+			const reconnected = hasOpenedCurrentKey;
+			hasOpenedCurrentKey = true;
 			activeSocket = socket;
 			activeKey = key;
 			connectingSocket = null;
 			connectingKey = "";
 			reconnectAttempt = 0;
 			flushDeferredSockets(socket);
-			emitStatus({ ...event, key });
+			startHeartbeat(socket, generation);
+			emitStatus({ ...event, key, reconnected });
 			return;
 		}
 
@@ -147,6 +205,9 @@ export function createRealtimeSession({
 		}
 
 		if (event.status === "closed") {
+			if (socket === activeSocket) {
+				clearHeartbeatTimers();
+			}
 			if (socket === connectingSocket) {
 				connectingSocket = null;
 				connectingKey = "";
@@ -199,6 +260,13 @@ export function createRealtimeSession({
 				) {
 					return;
 				}
+				if (frame === "pong") {
+					if (pongTimer !== null) {
+						clearTimeout(pongTimer);
+						pongTimer = null;
+					}
+					return;
+				}
 				onMessage?.(parseFrame(frame), { key, socket: sourceSocket });
 			},
 		});
@@ -223,6 +291,9 @@ export function createRealtimeSession({
 			return;
 		}
 
+		if (desiredConnection?.key !== key) {
+			hasOpenedCurrentKey = false;
+		}
 		desiredConnection = { key, params };
 		clearReconnectTimer();
 		if (
@@ -235,11 +306,23 @@ export function createRealtimeSession({
 		startConnection(key, params);
 	}
 
+	function reconnectNow() {
+		if (!desiredConnection) {
+			return;
+		}
+		clearReconnectTimer();
+		clearHeartbeatTimers();
+		reconnectAttempt = 0;
+		startConnection(desiredConnection.key, desiredConnection.params, true);
+	}
+
 	function disconnect() {
 		desiredConnection = null;
+		hasOpenedCurrentKey = false;
 		connectionGeneration += 1;
 		reconnectAttempt = 0;
 		clearReconnectTimer();
+		clearHeartbeatTimers();
 		flushDeferredSockets();
 		markSocketForClose(connectingSocket);
 		markSocketForClose(activeSocket);
@@ -264,6 +347,7 @@ export function createRealtimeSession({
 
 	return {
 		connect,
+		reconnectNow,
 		disconnect,
 		isOpenFor,
 		send,

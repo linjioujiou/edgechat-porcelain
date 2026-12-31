@@ -69,6 +69,9 @@ export class ChannelRoom {
     this.state = state;
     this.env = env;
     this.connections = new Map();
+    if (typeof state.setWebSocketAutoResponse === 'function' && typeof WebSocketRequestResponsePair === 'function') {
+      state.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong'));
+    }
 
     for (const socket of this.state.getWebSockets()) {
       const meta = socket.deserializeAttachment();

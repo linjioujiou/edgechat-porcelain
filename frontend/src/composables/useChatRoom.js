@@ -2,6 +2,7 @@ import { computed, getCurrentScope, nextTick, onScopeDispose, ref, watch } from 
 import api from "../api.js";
 import { addAuthInvalidListener, dispatchAuthInvalid } from "../auth-storage.js";
 import { createRealtimeSession } from "../realtime-session.js";
+import { isDemoMode } from "../runtime.js";
 import { connectRoomSocket } from "../ws.js";
 import { t } from "../i18n.js";
 import { localizeErrorMessage } from "../localized-error.js";
@@ -241,6 +242,8 @@ export function useChatRoom({
 	}
 
 	const roomSession = createRealtimeSession({
+		heartbeatIntervalMs: isDemoMode ? 0 : 25000,
+		pongTimeoutMs: 10000,
 		openConnection(params, handlers) {
 			return openRoomConnection({
 				kind: params.kind,
@@ -250,6 +253,9 @@ export function useChatRoom({
 		},
 		onStatus(event) {
 			wsStatus.value = event.status === "reconnecting" ? "connecting" : event.status;
+			if (event.status === "open" && event.reconnected && activeRoom.value && roomKey() === event.key) {
+				void loadMessages();
+			}
 		},
 		onClose: handleSocketClose,
 		onMessage(payload, connection) {
@@ -352,6 +358,17 @@ export function useChatRoom({
 			kind: activeRoom.value.kind,
 			roomId: activeRoom.value.id,
 		});
+	}
+
+	function reconnectSocket() {
+		if (!activeRoom.value || disposed || !session.value?.userId) {
+			return;
+		}
+		if (roomSession.isOpenFor(roomKey())) {
+			roomSession.reconnectNow();
+			return;
+		}
+		connectSocket();
 	}
 
 	function disconnectSocket() {
@@ -594,6 +611,7 @@ export function useChatRoom({
 		deactivateRoom,
 		pauseRoom,
 		connectSocket,
+		reconnectSocket,
 		disconnectSocket,
 		sendMessage,
 		retryMessage,
