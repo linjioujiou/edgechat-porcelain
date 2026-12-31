@@ -475,20 +475,22 @@ select.ui-input:focus {
   color: var(--pd-text);
 }
 
-/* Align sidebar header & room header on one continuous 72px horizontal baseline */
-.sidebar-header,
-.chat-header {
-  height: 72px !important;
-  min-height: 72px !important;
-  padding: 0 20px !important;
-  border-bottom: 1px solid var(--pd-hairline-soft) !important;
-  background: var(--pd-surface) !important;
-  display: flex;
-  align-items: center;
-}
+/* Align sidebar header & room header on one continuous 72px horizontal baseline (desktop only; mobile uses safe-area height) */
+@media (min-width: 961px) {
+  .sidebar-header,
+  .chat-header {
+    height: 72px !important;
+    min-height: 72px !important;
+    padding: 0 20px !important;
+    border-bottom: 1px solid var(--pd-hairline-soft) !important;
+    background: var(--pd-surface) !important;
+    display: flex;
+    align-items: center;
+  }
 
-.chat-header {
-  padding: 0 24px !important;
+  .chat-header {
+    padding: 0 24px !important;
+  }
 }
 
 .brand-title {
@@ -743,10 +745,164 @@ select.ui-input:focus {
 
 @media (max-width: 56rem) {
   .admin-topbar {
+    min-height: 52px;
+    height: auto;
     padding-inline: 16px;
   }
 
   .admin-sidebar__brand-row {
+    min-height: 52px;
+    height: auto;
     padding-inline: 16px;
+  }
+}
+
+/* ============================================================================
+ * Mobile & Android Compact Rhythm — Prevent Vertical Over-Stretching
+ * ============================================================================ */
+@media (max-width: 960px) {
+  .sidebar-header,
+  .chat-header {
+    min-height: 56px;
+    border-bottom: 1px solid var(--pd-hairline-soft) !important;
+    background: var(--pd-surface) !important;
+  }
+
+  .sidebar-list-heading {
+    padding: 10px 16px 6px !important;
+  }
+
+  .sidebar-list {
+    padding: 2px 8px 10px;
+  }
+
+  .sidebar-item {
+    min-height: 62px !important;
+    padding: 9px 12px !important;
+    margin-bottom: 2px;
+  }
+
+  .message-row {
+    margin-bottom: 10px !important;
+  }
+
+  .message-bubble {
+    padding: 9px 13px 8px !important;
+    border-radius: 18px !important;
+  }
+
+  .message-row--own .message-bubble {
+    border-radius: 18px !important;
+  }
+
+  .message-composer {
+    padding: 10px 12px max(10px, env(safe-area-inset-bottom)) !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .ui-surface {
+    border-radius: 18px;
+  }
+
+  .ui-surface--default {
+    padding: 14px;
+  }
+
+  .ui-surface--loose {
+    padding: 16px;
+  }
+
+  .settings-page {
+    padding: 12px !important;
+  }
+
+  .settings-container {
+    padding: 16px !important;
+    gap: 14px !important;
+  }
+
+  .admin-content {
+    padding: 14px 12px 24px !important;
+  }
+
+  .admin-dashboard {
+    gap: 12px;
+  }
+
+  .admin-dashboard__metrics {
+    gap: 10px;
+  }
+
+  .admin-dashboard-metric,
+  .admin-page .admin-metric-card.ui-surface {
+    min-height: 78px !important;
+    padding: 14px 16px !important;
+    border-radius: 16px;
+  }
+
+  .admin-dashboard-metric strong,
+  .admin-page .admin-metric-card strong {
+    font-size: 1.65rem;
+  }
+
+  .admin-dashboard__body {
+    gap: 12px;
+  }
+
+  .admin-panel,
+  .admin-page .panel.ui-surface,
+  .admin-page .admin-update-panel.ui-surface {
+    border-radius: 18px;
+  }
+
+  .admin-page .admin-panel__header {
+    min-height: 48px;
+    padding: 12px 16px;
+  }
+
+  .admin-quick-link {
+    min-height: 52px !important;
+    padding: 10px 12px !important;
+  }
+
+  .admin-status-list {
+    padding: 2px 16px 4px;
+  }
+
+  .admin-status-list__item {
+    min-height: 56px !important;
+    padding-block: 10px !important;
+  }
+
+  .pd-deck-card {
+    padding: 24px 20px 22px !important;
+    border-radius: 22px !important;
+  }
+
+  .pd-emblem {
+    width: 48px !important;
+    height: 48px !important;
+    margin-bottom: 16px !important;
+  }
+
+  .welcome-text {
+    font-size: 26px !important;
+  }
+
+  .title-group {
+    margin-bottom: 18px !important;
+  }
+
+  .login-form {
+    gap: 11px !important;
+  }
+
+  .login-input {
+    height: 46px !important;
+  }
+
+  .login-btn {
+    height: 48px !important;
   }
 }
