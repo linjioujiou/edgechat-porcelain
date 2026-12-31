@@ -468,16 +468,34 @@ select.ui-input:focus {
 }
 
 /* ============================================================================
- * Chat Workspace Craft — Porcelain Deck Hierarchy & Message Bubbles
+ * Chat Workspace Craft — Porcelain Deck Hierarchy, Alignment & Message Bubbles
  * ============================================================================ */
 .chat-layout {
   background: var(--pd-canvas) !important;
   color: var(--pd-text);
 }
 
+/* Align sidebar header & room header on one continuous 72px horizontal baseline */
+.sidebar-header,
+.chat-header {
+  height: 72px !important;
+  min-height: 72px !important;
+  padding: 0 20px !important;
+  border-bottom: 1px solid var(--pd-hairline-soft) !important;
+  background: var(--pd-surface) !important;
+  display: flex;
+  align-items: center;
+}
+
+.chat-header {
+  padding: 0 24px !important;
+}
+
 .brand-title {
   font-family: var(--pd-font-serif) !important;
   font-weight: 500 !important;
+  font-size: 22px !important;
+  line-height: 1 !important;
   letter-spacing: -0.025em !important;
   color: var(--pd-ink) !important;
   display: inline-flex;
@@ -485,13 +503,8 @@ select.ui-input:focus {
   gap: 8px;
 }
 
-.brand-title::after {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--pd-terracotta);
-  flex-shrink: 0;
+.sidebar-list-heading {
+  padding: 14px 20px 10px !important;
 }
 
 /* Selected rail & conversation items sit in a calm porcelain well (no colored accent bar) */
@@ -501,8 +514,14 @@ select.ui-input:focus {
   box-shadow: var(--pd-shadow-subtle), inset 0 0 0 1px var(--pd-hairline) !important;
 }
 
+.sidebar-list {
+  padding: 4px 10px 12px;
+}
+
 .sidebar-item {
   border-radius: 14px !important;
+  padding: 11px 12px !important;
+  margin-bottom: 2px;
 }
 
 .sidebar-item--active,
@@ -546,30 +565,188 @@ select.ui-input:focus {
 }
 
 /* ============================================================================
- * Admin Dashboard Craft — Serif Figures, Hairline Cards, Pill Controls
+ * Admin Dashboard Craft — Strict Visual Alignment, Serif Figures, Hairline Cards
  * ============================================================================ */
-.admin-page h1,
-.admin-page h2,
-.admin-page .metric-card__value,
-.admin-page .admin-topbar__title {
+.admin-page {
+  background: var(--pd-canvas);
+}
+
+/* Continuous 64px top hairline across sidebar brand row and main topbar */
+.admin-sidebar__brand-row {
+  height: var(--admin-topbar-height);
+  min-height: var(--admin-topbar-height);
+  border-block-end: 1px solid var(--pd-hairline-soft);
+  padding-inline: 20px;
+}
+
+.admin-brand {
+  font-family: var(--pd-font-serif);
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--pd-ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.admin-topbar {
+  height: var(--admin-topbar-height);
+  min-height: var(--admin-topbar-height);
+  border-block-end: 1px solid var(--pd-hairline-soft);
+  padding-inline: 28px;
+}
+
+.admin-topbar__title h1 {
+  font-family: var(--pd-font-serif);
+  font-size: 1.125rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--pd-ink);
+}
+
+/* Uniform 40px circular & pill controls in topbar */
+.admin-icon-button {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--pd-radius-pill);
+  border: 1px solid var(--pd-hairline);
+  background: var(--pd-surface);
+  color: var(--pd-ink);
+}
+
+.admin-topbar__settings,
+.admin-secondary-command {
+  height: 40px;
+  min-height: 40px;
+  padding-inline: 16px;
+  border-radius: var(--pd-radius-pill);
+  border: 1px solid var(--pd-hairline-strong);
+  background: var(--pd-surface);
+  color: var(--pd-ink);
+  font-weight: 500;
+}
+
+/* Clean Porcelain well for active sidebar nav items (no hard left bar) */
+.admin-nav-item--active {
+  background: var(--pd-well);
+  color: var(--pd-ink);
+  font-weight: 600;
+}
+
+.admin-nav-item--active::before {
+  display: none;
+}
+
+/* Never put card chrome on .admin-section (layout wrapper) — avoid nested cards! */
+.admin-page .admin-section {
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+.admin-page .admin-section__heading h1,
+.admin-page .admin-section__heading h2,
+.admin-page .admin-panel__header h2 {
   font-family: var(--pd-font-serif);
   font-weight: 500;
   letter-spacing: -0.02em;
   color: var(--pd-ink);
 }
 
+.admin-page .admin-panel__header {
+  min-height: 64px;
+  padding: 16px 24px;
+  border-block-end: 1px solid var(--pd-hairline-soft);
+}
+
+/* Align all dashboard cards & metrics cleanly */
+.admin-dashboard {
+  gap: 20px;
+}
+
+.admin-dashboard__metrics {
+  gap: 16px;
+}
+
+.admin-dashboard-metric,
+.admin-page .admin-metric-card.ui-surface {
+  min-height: 118px;
+  padding: 20px 22px;
+  align-items: center;
+  border: 1px solid var(--pd-hairline);
+  border-radius: 22px;
+  background: var(--pd-surface);
+  box-shadow: var(--pd-shadow-card);
+}
+
+.admin-dashboard-metric strong,
+.admin-page .admin-metric-card strong {
+  font-family: var(--pd-font-serif);
+  font-size: 2.25rem;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--pd-ink);
+}
+
+/* Equal-height alignment for Quick Links & Site Status cards */
+.admin-dashboard__body {
+  gap: 20px;
+  align-items: stretch;
+}
+
+.admin-panel,
+.admin-page .panel.ui-surface,
+.admin-page .admin-update-panel.ui-surface {
+  border: 1px solid var(--pd-hairline);
+  border-radius: 22px;
+  background: var(--pd-surface);
+  box-shadow: var(--pd-shadow-card);
+}
+
+/* Calm circular neutral icon wells instead of bright green tiles */
+.admin-icon-tile {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--pd-well);
+  color: var(--pd-ink);
+}
+
+.admin-quick-grid {
+  padding: 8px 12px;
+}
+
+.admin-quick-link {
+  min-height: 64px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  gap: 14px;
+}
+
+.admin-status-list {
+  padding: 4px 24px 8px;
+}
+
+.admin-status-list__item {
+  min-height: 76px;
+  padding-block: 14px;
+  gap: 14px;
+  border-block-end: 1px solid var(--pd-hairline-soft);
+}
+
 .admin-page .ui-button {
   border-radius: var(--pd-radius-pill);
 }
 
-.admin-page .admin-secondary-command,
-.admin-page .admin-icon-button {
-  border-radius: var(--pd-radius-pill);
-}
+@media (max-width: 56rem) {
+  .admin-topbar {
+    padding-inline: 16px;
+  }
 
-.admin-page .admin-section,
-.admin-page .metric-card {
-  border-radius: 22px;
-  border: 1px solid var(--pd-hairline);
-  box-shadow: var(--pd-shadow-card);
+  .admin-sidebar__brand-row {
+    padding-inline: 16px;
+  }
 }

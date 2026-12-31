@@ -96,7 +96,6 @@ onMounted(() => {
         <div class="pd-deck-ghost pd-deck-ghost--1" aria-hidden="true"></div>
         <div class="pd-deck-card">
           <div class="pd-emblem" aria-hidden="true">
-            <span class="pd-emblem__dot"></span>
             <svg viewBox="0 0 32 16" fill="none" class="pd-emblem__wave">
               <path d="M2 10.5C6 4.5 10.5 4.5 16 10.5C21.5 16.5 26 11.5 30 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
             </svg>
@@ -249,14 +248,6 @@ onMounted(() => {
   justify-content: center;
   margin-bottom: 20px;
   color: var(--pd-ink, #111111);
-}
-
-.pd-emblem__dot {
-  position: absolute;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: var(--pd-terracotta, #d9714e);
 }
 
 .pd-emblem__wave {

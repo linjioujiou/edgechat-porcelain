@@ -67,7 +67,7 @@ test('首屏和应用使用相同外观，包括禁用本地存储的浏览器',
   for (const stored of [null, 'invalid', 'auto', 'light', 'dark', undefined]) {
     for (const matches of [false, true]) {
       const root = { dataset: {}, style: {} };
-      const meta = { content: '#fefdf8' };
+      const meta = { content: '#F7F5F0' };
       runInNewContext(script, {
         document: { documentElement: root, querySelector: () => meta },
         localStorage: { getItem(key) {
@@ -79,7 +79,7 @@ test('首屏和应用使用相同外观，包括禁用本地存储的浏览器',
       const expected = resolveAppearance(normalizeAppearancePreference(stored), matches);
       assert.equal(root.dataset.appearance, expected);
       assert.equal(root.style.colorScheme, expected);
-      assert.equal(meta.content, expected === 'dark' ? '#000000' : '#fefdf8');
+      assert.equal(meta.content, expected === 'dark' ? '#161513' : '#F7F5F0');
     }
   }
 });

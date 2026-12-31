@@ -139,15 +139,11 @@ test("桌面侧栏提供明确的个人设置入口并保留移动端入口", ()
 		assert.match(chatPage, /\.right-sidebar-action__label\s*{[^}]*font-size:\s*11px;/s);
 });
 
-	test("GitHub 仓库入口位于添加人员左侧并复用相同按钮尺寸", () => {
-		const githubLink = chatPage.indexOf('href="https://github.com/aozorae/Edgechat"');
-		const addConversation = chatPage.indexOf(':title="t(\'chat.addPeople\')"');
-	assert.notEqual(githubLink, -1);
-	assert.ok(githubLink < addConversation);
-	assert.match(chatPage, /src="\/github\.svg"/);
-	assert.match(chatPage, /rel="noopener noreferrer"/);
+	test("已移除 GitHub 仓库入口并保持顶栏按钮尺寸一致", () => {
+		assert.equal(chatPage.indexOf('href="https://github.com/aozorae/Edgechat"'), -1);
+		assert.doesNotMatch(chatPage, /src="\/github\.svg"/);
 
-	const headerAction = getStyleRule(chatPage, ".header-action");
+		const headerAction = getStyleRule(chatPage, ".header-action");
 		assert.match(headerAction, /flex:\s*0 0 var\(--chat-control\);/);
 		assert.match(headerAction, /width:\s*var\(--chat-control\);/);
 		assert.match(headerAction, /height:\s*var\(--chat-control\);/);

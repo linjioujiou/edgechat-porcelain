@@ -85,18 +85,7 @@ onMounted(checkUpdates);
 	<UiSurface class="panel admin-update-panel">
 		<div class="admin-update-panel__header">
 			<div>
-					<h3 class="panel-title">{{ t('updates.title') }}</h3>
-				<p class="admin-update-panel__repository">
-					<a
-						v-if="build.repository"
-						:href="`https://github.com/${build.repository}`"
-						target="_blank"
-						rel="noreferrer"
-					>
-						{{ build.repository }}
-					</a>
-						<span v-else>{{ t('updates.unknownRepository') }}</span>
-				</p>
+				<h3 class="panel-title">{{ t('updates.title') }}</h3>
 			</div>
 			<UiButton variant="secondary" size="sm" :disabled="checking" @click="checkUpdates">
 					{{ checking ? t('updates.checking') : t('updates.check') }}

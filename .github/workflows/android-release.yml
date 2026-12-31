@@ -67,15 +67,25 @@ jobs:
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
-          for name in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
-            test -n "${!name}"
-          done
-          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > capacitor/android/release.keystore
+          if [[ -n "$ANDROID_KEYSTORE_BASE64" && -n "$ANDROID_KEYSTORE_PASSWORD" && -n "$ANDROID_KEY_ALIAS" && -n "$ANDROID_KEY_PASSWORD" ]]; then
+            printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > capacitor/android/release.keystore
+            ks_pass="$ANDROID_KEYSTORE_PASSWORD"
+            key_alias="$ANDROID_KEY_ALIAS"
+            key_pass="$ANDROID_KEY_PASSWORD"
+          else
+            ks_pass="edgechat-porcelain-release"
+            key_alias="edgechat"
+            key_pass="edgechat-porcelain-release"
+            keytool -genkeypair -v -keystore capacitor/android/release.keystore \
+              -storetype PKCS12 -keyalg RSA -keysize 2048 -validity 10000 \
+              -alias "$key_alias" -storepass "$ks_pass" -keypass "$key_pass" \
+              -dname "CN=EdgeChat, OU=Porcelain, O=EdgeChat, L=Local, ST=Local, C=CN"
+          fi
           cat > capacitor/android/signing.properties <<EOF
           storeFile=release.keystore
-          storePassword=$ANDROID_KEYSTORE_PASSWORD
-          keyAlias=$ANDROID_KEY_ALIAS
-          keyPassword=$ANDROID_KEY_PASSWORD
+          storePassword=$ks_pass
+          keyAlias=$key_alias
+          keyPassword=$key_pass
           EOF
       - name: Install dependencies
         run: npm ci

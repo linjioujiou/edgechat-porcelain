@@ -84,6 +84,10 @@ name = "TELEGRAM_NOTIFICATIONS"
 class_name = "TelegramNotifications"
 
 [[migrations]]
+tag = "v1"
+new_classes = ["ChatRoom"]
+
+[[migrations]]
 tag = "v2-edgechat"
 new_sqlite_classes = ["ChannelRoom", "Scheduler", "UserInbox", "InstanceBridge", "VoiceCall", "TelegramNotifications"]
 deleted_classes = ["ChatRoom"]
@@ -94,5 +98,4 @@ not_found_handling = "single-page-application"
 binding = "ASSETS"
 run_worker_first = true
 
-[triggers]
-crons = ["*/15 * * * *"]
+# Free account reached the 5-cron limit; manual GC remains available in Admin Maintenance.

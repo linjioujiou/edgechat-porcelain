@@ -116,7 +116,26 @@ export function useBrowserNotifications(options = {}) {
 	);
 
 	async function toggleNotifications() {
-		await syncPermission();
+		if (nativeNotifications) {
+			await syncPermission();
+			if (notificationToggleDisabled.value) {
+				return notificationActionLabel.value;
+			}
+			if (enabled.value) {
+				enabled.value = false;
+				persistPreferences();
+				return notificationActionLabel.value;
+			}
+			permission.value = await nativeNotifications.requestPermission();
+			enabled.value = permission.value === "granted";
+			persistPreferences();
+			return notificationActionLabel.value;
+		}
+
+		// Sync permission synchronously so Notification.requestPermission() stays inside the user gesture.
+		permission.value = supported.value
+			? notificationApi.permission
+			: "unsupported";
 		if (notificationToggleDisabled.value) {
 			return notificationActionLabel.value;
 		}
@@ -127,10 +146,12 @@ export function useBrowserNotifications(options = {}) {
 			return notificationActionLabel.value;
 		}
 
-		if (nativeNotifications) {
-			permission.value = await nativeNotifications.requestPermission();
-		} else if (permission.value === "default") {
-			permission.value = await notificationApi.requestPermission();
+		if (permission.value === "default") {
+			try {
+				permission.value = await notificationApi.requestPermission();
+			} catch {
+				permission.value = notificationApi.permission || "denied";
+			}
 		}
 		enabled.value = permission.value === "granted";
 		persistPreferences();
