@@ -3,7 +3,8 @@
  * Derived from DESIGN.md (light + dark dual-appearance system)
  * ============================================================================ */
 
-:root {
+:root,
+:root[data-appearance="light"] {
   /* Palette — Light (Warm Porcelain) */
   --pd-canvas: #f7f5f0;
   --pd-surface: #ffffff;
@@ -533,13 +534,13 @@ select.ui-input:focus {
 }
 
 /* ============================================================================
- * Settings Page — Warm Porcelain Surface + Safe-Area Mobile Alignment
+ * Settings Page — Warm Porcelain Surface + Clean Mobile Spacing (No Double Padding)
  * ============================================================================ */
-.settings-page {
+:root[data-appearance] .settings-page {
   background: var(--pd-canvas);
 }
 
-.settings-container {
+:root[data-appearance] .settings-container {
   background: var(--pd-surface);
   border: 1px solid var(--pd-hairline);
   box-shadow: var(--pd-shadow-card);
@@ -547,137 +548,173 @@ select.ui-input:focus {
   -webkit-backdrop-filter: none;
 }
 
-.settings-header__left h1 {
+:root[data-appearance] .settings-header {
+  padding: 0 0 14px;
+  border-bottom: 1px solid var(--pd-hairline-soft);
+}
+
+:root[data-appearance] .settings-header__left h1 {
   font-family: var(--pd-font-serif);
   font-weight: 500;
   color: var(--pd-ink);
 }
 
+:root[data-appearance] .settings-section {
+  background: var(--pd-canvas);
+  border: 1px solid var(--pd-hairline-soft);
+  box-shadow: none;
+}
+
 @media (max-width: 640px) {
-  .settings-page {
+  :root[data-appearance] .settings-page {
     min-height: 100dvh;
     align-items: flex-start;
     padding: max(14px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
   }
 
-  .settings-container {
-    padding: 18px 16px;
+  :root[data-appearance] .settings-container {
+    padding: 16px;
+    gap: 14px;
     border-radius: 20px;
   }
 
-  .settings-header {
-    flex-wrap: wrap;
+  :root[data-appearance] .settings-header {
+    padding: 0 0 12px;
     gap: 10px;
+  }
+
+  :root[data-appearance] .settings-section {
+    padding: 14px;
   }
 }
 
 /* ============================================================================
- * Admin Dashboard Craft — Pure Porcelain Theme (Preserves Original Responsive Grid)
+ * Admin Dashboard Craft — Higher Specificity Than Lazy-Loaded admin/*.css
  * ============================================================================ */
-.admin-page {
+:root[data-appearance] .admin-page {
   background: var(--pd-canvas);
 }
 
-.admin-sidebar__brand-row {
+/* Override legacy layout.css 4-row grid on .admin-content so vertical scroll & sizing never stretch */
+:root[data-appearance] .admin-page .admin-content {
+  display: block;
+}
+
+:root[data-appearance] .admin-sidebar__brand-row {
   border-block-end: 1px solid var(--pd-hairline-soft);
 }
 
-.admin-brand {
+:root[data-appearance] .admin-brand {
   font-family: var(--pd-font-serif);
   font-weight: 500;
   letter-spacing: -0.02em;
   color: var(--pd-ink);
 }
 
-.admin-topbar {
+:root[data-appearance] .admin-topbar {
   border-block-end: 1px solid var(--pd-hairline-soft);
 }
 
-.admin-topbar__title h1,
-.admin-page .admin-section__heading h1,
-.admin-page .admin-section__heading h2,
-.admin-page .admin-panel__header h2 {
+:root[data-appearance] .admin-topbar__title h1,
+:root[data-appearance] .admin-page .admin-section__heading h1,
+:root[data-appearance] .admin-page .admin-section__heading h2,
+:root[data-appearance] .admin-page .admin-panel__header h2 {
   font-family: var(--pd-font-serif);
   font-weight: 500;
   letter-spacing: -0.015em;
   color: var(--pd-ink);
 }
 
-.admin-nav-item--active {
+:root[data-appearance] .admin-nav-item--active {
   background: var(--pd-well);
   color: var(--pd-ink);
   font-weight: 600;
 }
 
-.admin-nav-item--active::before {
+:root[data-appearance] .admin-nav-item--active::before {
   display: none;
 }
 
-.admin-page .admin-section {
+:root[data-appearance] .admin-page .admin-section {
   border: none;
   border-radius: 0;
   box-shadow: none;
   background: transparent;
 }
 
-.admin-dashboard-metric,
-.admin-page .admin-metric-card.ui-surface,
-.admin-panel,
-.admin-page .panel.ui-surface,
-.admin-page .admin-update-panel.ui-surface {
+:root[data-appearance] .admin-dashboard-metric,
+:root[data-appearance] .admin-page .admin-metric-card.ui-surface,
+:root[data-appearance] .admin-panel,
+:root[data-appearance] .admin-page .panel.ui-surface,
+:root[data-appearance] .admin-page .admin-update-panel.ui-surface {
   border: 1px solid var(--pd-hairline);
   border-radius: 18px;
   background: var(--pd-surface);
   box-shadow: var(--pd-shadow-card);
 }
 
-.admin-dashboard-metric strong,
-.admin-page .admin-metric-card strong {
+:root[data-appearance] .admin-dashboard-metric strong,
+:root[data-appearance] .admin-page .admin-metric-card strong {
   font-family: var(--pd-font-serif);
   font-weight: 400;
   color: var(--pd-ink);
 }
 
-.admin-dashboard__body {
+:root[data-appearance] .admin-dashboard__body {
   align-items: stretch;
 }
 
-.admin-icon-tile {
+:root[data-appearance] .admin-icon-tile {
   border-radius: 50%;
   background: var(--pd-well);
   color: var(--pd-ink);
 }
 
-.admin-page .ui-button,
-.admin-secondary-command,
-.admin-icon-button,
-.admin-topbar__settings {
+:root[data-appearance] .admin-page .ui-button,
+:root[data-appearance] .admin-secondary-command,
+:root[data-appearance] .admin-icon-button,
+:root[data-appearance] .admin-topbar__settings {
+  border-radius: var(--pd-radius-pill);
+}
+
+/* Fix squished/stretched user details icon button & undersized group picker on mobile /admin/users */
+:root[data-appearance] .admin-page .user-details-trigger {
+  flex: 0 0 44px;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+}
+
+:root[data-appearance] .admin-page .group-picker {
+  min-height: 44px;
   border-radius: var(--pd-radius-pill);
 }
 
 @media (max-width: 56rem) {
-  .admin-sidebar__brand-row {
+  :root[data-appearance] .admin-sidebar__brand-row {
     padding-top: env(safe-area-inset-top);
   }
 
-  .admin-sidebar__body {
+  :root[data-appearance] .admin-sidebar__body {
     top: calc(60px + env(safe-area-inset-top));
     max-height: calc(100dvh - 60px - env(safe-area-inset-top));
   }
 }
 
 @media (max-width: 40rem) {
-  .admin-dashboard-metric,
-  .admin-page .admin-metric-card.ui-surface {
+  :root[data-appearance] .admin-dashboard-metric,
+  :root[data-appearance] .admin-page .admin-metric-card.ui-surface {
     min-height: 84px;
     padding: 14px 16px;
   }
 
-  .admin-quick-link {
+  :root[data-appearance] .admin-quick-link {
     min-height: 54px;
   }
 
-  .admin-status-list__item {
+  :root[data-appearance] .admin-status-list__item {
     min-height: 60px;
   }
 }
