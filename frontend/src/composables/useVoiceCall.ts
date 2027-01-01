@@ -5,6 +5,7 @@ import { isDemoMode } from '../runtime.js';
 import { createVoiceCallClient, type CallSnapshot } from '../calls/client.ts';
 import type { CallMode } from '../../../shared/voice-call.ts';
 import { createCallRinger } from '../calls/ringer.ts';
+import { isCapacitorAndroid, requestNativeMicrophonePermission } from '../capacitor-platform.ts';
 
 export function useVoiceCall({ userId, error, notifyIncoming, shouldRing }) {
   const preferredMode = ref<CallMode>('auto');
@@ -13,6 +14,10 @@ export function useVoiceCall({ userId, error, notifyIncoming, shouldRing }) {
     ? state.value.call.mode : preferredMode.value);
   const ringer = createCallRinger();
   const client = createVoiceCallClient({ api, userId,
+    getMedia: async () => {
+      await requestNativeMicrophonePermission();
+      return navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true }, video: false });
+    },
     onChange: next => {
       if (next.phase === 'incoming' && state.value.phase !== 'incoming') {
         if (shouldRing(next.call)) ringer.start();
@@ -24,7 +29,11 @@ export function useVoiceCall({ userId, error, notifyIncoming, shouldRing }) {
     },
     onError: cause => {
       const message = cause.message;
-      const mediaError = { NotAllowedError: 'voice.permissionDenied', NotFoundError: 'voice.noMicrophone', NotReadableError: 'voice.startFailed' }[cause.name];
+      if (message === 'native_microphone_permission_denied') {
+        error.value = t('voice.nativePermissionDenied');
+        return;
+      }
+      const mediaError = { NotAllowedError: isCapacitorAndroid ? 'voice.nativePermissionDenied' : 'voice.permissionDenied', NotFoundError: 'voice.noMicrophone', NotReadableError: 'voice.startFailed' }[cause.name];
       error.value = message?.startsWith('call.') ? t(message)
         : mediaError ? t(mediaError)
         : message || t('call.connectionFailed');

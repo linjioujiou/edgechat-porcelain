@@ -14,9 +14,14 @@ export async function generateCallIceServers(env, fetcher = fetch) {
   });
   if (!response.ok) throw new ApiError('TURN 暂时不可用', 503);
   const payload = await response.json();
-  if (!Array.isArray(payload.iceServers)) throw new ApiError('TURN 暂时不可用', 503);
+  const rawServers = Array.isArray(payload.iceServers)
+    ? payload.iceServers
+    : payload.iceServers && typeof payload.iceServers === 'object'
+      ? [payload.iceServers]
+      : [];
+  if (!rawServers.length) throw new ApiError('TURN 暂时不可用', 503);
   // 浏览器阻止端口 53，移除它可以避免无意义的候选连接超时。
-  const iceServers = payload.iceServers.map(server => ({
+  const iceServers = rawServers.map(server => ({
     urls: (Array.isArray(server.urls) ? server.urls : [server.urls]).filter(url => typeof url === 'string' && !/:53(?:\?|$)/.test(url)),
     ...(server.username ? { username: server.username, credential: server.credential } : {})
   })).filter(server => server.urls.length);

@@ -23,7 +23,7 @@ function duration(seconds: number) {
 </template>
 
 <style scoped>
-.voice-call-bar { position: fixed; z-index: 70; top: var(--chat-viewport-offset-top, 0px); left: 0; width: 100%; height: 64px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 8px 16px; border-bottom: 1px solid var(--chat-line); background: var(--chat-selected); color: var(--chat-ink); }
+.voice-call-bar { position: fixed; z-index: 70; top: var(--chat-viewport-offset-top, 0px); left: 0; width: 100%; min-height: calc(64px + env(safe-area-inset-top, 0px)); box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: calc(8px + env(safe-area-inset-top, 0px)) 16px 8px; border-bottom: 1px solid var(--chat-line); background: var(--chat-selected); color: var(--chat-ink); }
 .voice-call-bar__identity { flex: 1; min-width: 0; }
 .voice-call-bar__identity strong, .voice-call-bar__identity span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; line-height: 1.5; }
 .voice-call-bar__identity span { font-variant-numeric: tabular-nums; }

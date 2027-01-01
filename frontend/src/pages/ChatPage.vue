@@ -1040,8 +1040,8 @@ watch(
 }
 
 .chat-layout--calling {
-  top: calc(var(--chat-viewport-offset-top, 0px) + 64px);
-  height: calc(var(--chat-viewport-height, 100dvh) - 64px);
+  top: calc(var(--chat-viewport-offset-top, 0px) + 64px + env(safe-area-inset-top, 0px));
+  height: calc(var(--chat-viewport-height, 100dvh) - 64px - env(safe-area-inset-top, 0px));
   min-height: 0;
 }
 

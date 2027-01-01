@@ -63,10 +63,20 @@ export function createVoiceCallClient({ api, userId, onChange, onError,
   };
   function closePeer() {
     clearTimeout(fallbackTimer);
-    if (peer) { peer.onicecandidate = null; peer.onconnectionstatechange = null; peer.ontrack = null; peer.close(); }
+    if (peer) {
+      peer.onicecandidate = null;
+      peer.onconnectionstatechange = null;
+      peer.oniceconnectionstatechange = null;
+      peer.ontrack = null;
+      peer.close();
+    }
     peer = null;
     candidates = [];
-    if (audio) { audio.pause(); audio.srcObject = null; }
+    if (audio) {
+      audio.pause();
+      audio.srcObject = null;
+      audio.remove?.();
+    }
     audio = null;
   }
   function reset() {
@@ -179,19 +189,42 @@ export function createVoiceCallClient({ api, userId, onChange, onError,
     };
     current.ontrack = e => {
       if (peer !== current) return;
+      if (audio) {
+        audio.pause();
+        audio.srcObject = null;
+        audio.remove?.();
+      }
       audio = createAudio();
       audio.autoplay = true;
+      audio.playsInline = true;
+      audio.setAttribute?.('playsinline', '');
+      if (audio.style) audio.style.display = 'none';
+      if (typeof document !== 'undefined' && document.body && audio instanceof Node) {
+        document.body.appendChild(audio);
+      }
       audio.srcObject = e.streams[0] || new MediaStream([e.track]);
       void audio.play().catch(() => { needsPlay = true; change(); });
+    };
+    const markConnected = () => {
+      clearTimeout(fallbackTimer);
+      phase = 'connected';
+      if (!connectedAt) connectedAt = Date.now();
+      route = event.mode === 'relay' ? 'TURN' : 'P2P';
+      change();
     };
     current.onconnectionstatechange = () => {
       if (peer !== current) return;
       if (current.connectionState === 'connected') {
-        clearTimeout(fallbackTimer);
-        phase = 'connected';
-        if (!connectedAt) connectedAt = Date.now();
-        route = event.mode === 'relay' ? 'TURN' : 'P2P'; change();
+        markConnected();
       } else if (['failed', 'disconnected'].includes(current.connectionState)) {
+        phase = 'connecting'; change(); connectionTimeout();
+      }
+    };
+    current.oniceconnectionstatechange = () => {
+      if (peer !== current) return;
+      if (['connected', 'completed'].includes(current.iceConnectionState)) {
+        markConnected();
+      } else if (['failed', 'disconnected'].includes(current.iceConnectionState)) {
         phase = 'connecting'; change(); connectionTimeout();
       }
     };
