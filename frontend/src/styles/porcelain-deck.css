@@ -645,6 +645,27 @@ select.ui-input:focus {
   display: none !important;
 }
 
+/* Prevent collapsed attachment bubbles & overflowing timestamps */
+.message-bubble {
+  min-width: 68px;
+}
+
+.message-bubble--with-attachment {
+  min-width: 152px;
+}
+
+/* Keep chat header preference buttons square on mobile */
+@media (max-width: 600px) {
+  .chat-header__language-switch {
+    --preference-width: 40px;
+  }
+
+  .chat-header__language-switch .header-preference-button {
+    width: 40px;
+    height: 40px;
+  }
+}
+
 :root[data-appearance] .admin-page .admin-section {
   border: none;
   border-radius: 0;

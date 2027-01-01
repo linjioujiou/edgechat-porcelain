@@ -56,10 +56,9 @@
 
 .telegram-webhook-row code {
   min-width: 0;
-  overflow: hidden;
   color: var(--admin-text);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  white-space: normal;
+  word-break: break-all;
 }
 
 .telegram-mapping-form {
@@ -71,6 +70,38 @@
 
 .telegram-mapping-table {
   min-width: 44rem;
+}
+
+@media (max-width: 48rem) {
+  .telegram-webhook-row {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .telegram-mapping-table {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .telegram-mapping-table thead {
+    display: none;
+  }
+
+  .telegram-mapping-table tbody tr {
+    display: grid;
+    gap: 8px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--admin-border);
+  }
+
+  .telegram-mapping-table tbody td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0;
+    border: 0;
+  }
 }
 
 .telegram-switch {
