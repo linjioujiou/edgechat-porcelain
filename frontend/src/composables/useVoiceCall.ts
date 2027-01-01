@@ -5,7 +5,6 @@ import { isDemoMode } from '../runtime.js';
 import { createVoiceCallClient, type CallSnapshot } from '../calls/client.ts';
 import type { CallMode } from '../../../shared/voice-call.ts';
 import { createCallRinger } from '../calls/ringer.ts';
-import { isCapacitorAndroid } from '../capacitor-platform.ts';
 
 export function useVoiceCall({ userId, error, notifyIncoming, shouldRing }) {
   const preferredMode = ref<CallMode>('auto');
@@ -36,7 +35,7 @@ export function useVoiceCall({ userId, error, notifyIncoming, shouldRing }) {
     if (!globalThis.RTCPeerConnection || !navigator.mediaDevices?.getUserMedia) { error.value = t('call.unsupported'); return; }
     void client.start(room, preferredMode.value);
   }
-  function receive(event) { if (!isCapacitorAndroid) void client.receive(event); }
+  function receive(event) { void client.receive(event); }
   function changeMode(value: CallMode) {
     preferredMode.value = value;
     void client.switchMode(value);

@@ -433,7 +433,6 @@ onBeforeUnmount(() => {
 					<Trash2 :size="20" aria-hidden="true" />
 				</button>
 					<div class="composer-recording__status">
-						<span class="composer-recording__dot" aria-hidden="true"></span>
 						<span>{{ t('voice.recordingShort') }}</span>
 						<span class="composer-recording__time">{{ formatVoiceDuration(elapsedMs) }}</span>
 					</div>

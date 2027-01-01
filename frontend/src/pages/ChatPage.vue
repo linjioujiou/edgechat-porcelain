@@ -741,7 +741,7 @@ watch(
     <!-- Right Main Chat Window -->
     <main v-if="!isContactsView" class="chat-main">
       <template v-if="activeRoom">
-        <header class="chat-header" :class="{ 'chat-header--dm': activeRoom.kind === 'dm' && !isCapacitorAndroid }">
+        <header class="chat-header" :class="{ 'chat-header--dm': activeRoom.kind === 'dm' }">
           <button
             type="button"
             class="chat-header__back"
@@ -772,19 +772,12 @@ watch(
             <span>{{ activeRoomSubtitle }}</span>
           </div>
           <div class="chat-header__actions">
-            <div v-if="activeRoom.kind === 'dm' && !isCapacitorAndroid" class="chat-call-controls">
+            <div v-if="activeRoom.kind === 'dm'" class="chat-call-controls">
               <button type="button" class="chat-header__button" :title="t('call.voice')" :aria-label="t('call.voice')" :disabled="Boolean(callState.call) || activeDmBlockedByMe" @click="voiceCall.start(activeRoom)"><Phone :size="19" aria-hidden="true" /></button>
               <select class="chat-call-mode" :value="callMode" :aria-label="t('call.mode')" :title="t('call.mode')" :disabled="['permission', 'calling'].includes(callState.phase)" @change="voiceCall.changeMode($event.target.value)">
                 <option value="auto">P2P</option><option value="relay">TURN</option>
               </select>
             </div>
-            <div
-              class="chat-header__status"
-              :class="wsConnected ? 'online' : 'offline'"
-              :title="wsConnected ? t('chat.connected') : t('chat.connecting')"
-              :aria-label="wsConnected ? t('chat.connected') : t('chat.connecting')"
-              role="status"
-            ></div>
             <button
               v-if="activeRoom.kind === 'dm'"
               type="button"

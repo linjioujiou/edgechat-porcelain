@@ -89,15 +89,6 @@
   font-size: 0.75rem;
 }
 
-.admin-status::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  flex: 0 0 auto;
-  border-radius: 50%;
-  background: currentColor;
-}
-
 .admin-status--disabled {
   background: var(--admin-danger-bg);
   color: var(--admin-danger);

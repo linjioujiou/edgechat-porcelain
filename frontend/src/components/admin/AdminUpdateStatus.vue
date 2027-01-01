@@ -98,7 +98,6 @@ onMounted(checkUpdates);
 			role="status"
 			aria-live="polite"
 		>
-			<span class="admin-update-panel__indicator" aria-hidden="true"></span>
 			<div>
 				<strong>{{ statusTitle }}</strong>
 				<span>{{ statusDetail }}</span>

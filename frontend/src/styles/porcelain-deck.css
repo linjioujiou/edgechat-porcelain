@@ -635,6 +635,16 @@ select.ui-input:focus {
   display: none;
 }
 
+/* Remove all decorative colored dots across chat, composer, and admin */
+.chat-header__status,
+.ui-dot,
+.window-controls__dot,
+.composer-recording__dot,
+.admin-update-panel__indicator,
+.admin-status::before {
+  display: none !important;
+}
+
 :root[data-appearance] .admin-page .admin-section {
   border: none;
   border-radius: 0;
