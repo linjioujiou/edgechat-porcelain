@@ -53,11 +53,16 @@ export function createVoiceCallClient({ api, userId, onChange, onError,
     if (!call) return Promise.reject(new Error('call.ended'));
     const roomId = call.roomId;
     const payload = { type, callId: call.callId, clientId, ...extra };
-    const pending = actionQueue.then(() => api.callAction(roomId, payload)).catch(error => {
+    const handleStale = (error) => {
       // 重协商已推进时，旧候选/SDP 只需丢弃，不能把新连接一起挂断。
       if (['ice', 'offer', 'answer'].includes(type) && error.status === 409 && error.rawMessage === '通话协商已更新') return;
       throw error;
-    });
+    };
+    // ICE 候选相互独立，并发发送避免高延迟网络下串行排队拖慢建连与 SDP 交换。
+    if (type === 'ice') {
+      return api.callAction(roomId, payload).catch(handleStale);
+    }
+    const pending = actionQueue.then(() => api.callAction(roomId, payload)).catch(handleStale);
     actionQueue = pending.catch(() => {});
     return pending;
   };
@@ -161,7 +166,7 @@ export function createVoiceCallClient({ api, userId, onChange, onError,
     fallbackTimer = setTimeout(() => {
       if (call?.mode === 'auto' && turnAvailable) void switchMode('relay');
       else void fail(new Error('call.connectionFailed'));
-    }, call?.mode === 'relay' ? 20_000 : 12_000);
+    }, call?.mode === 'relay' ? 30_000 : 12_000);
   }
   async function negotiate(event: CallEvent) {
     if (event.revision <= revision) return;
@@ -222,9 +227,7 @@ export function createVoiceCallClient({ api, userId, onChange, onError,
     };
     current.oniceconnectionstatechange = () => {
       if (peer !== current) return;
-      if (['connected', 'completed'].includes(current.iceConnectionState)) {
-        markConnected();
-      } else if (['failed', 'disconnected'].includes(current.iceConnectionState)) {
+      if (['failed', 'disconnected'].includes(current.iceConnectionState)) {
         phase = 'connecting'; change(); connectionTimeout();
       }
     };
