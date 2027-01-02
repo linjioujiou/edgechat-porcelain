@@ -78,15 +78,15 @@ export default {
     return request('/admin/storage/limit', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: { bytes } });
   },
   callConfig(roomId) {
-    return request(`/calls/${roomId}/config`, { signal: AbortSignal.timeout(10000) });
+    return request(`/calls/${roomId}/config`, { signal: AbortSignal.timeout(20000) });
   },
   callAction(roomId, body) {
     return request(`/calls/${roomId}/action`, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body, signal: AbortSignal.timeout(10000), keepalive: ['hangup', 'reject'].includes(body.type)
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body, signal: AbortSignal.timeout(20000), keepalive: ['hangup', 'reject'].includes(body.type)
     });
   },
   callIce(roomId, callId, clientId) {
-    return request(`/calls/${roomId}/ice?${new URLSearchParams({ callId, clientId })}`, { signal: AbortSignal.timeout(15000) });
+    return request(`/calls/${roomId}/ice?${new URLSearchParams({ callId, clientId })}`, { signal: AbortSignal.timeout(25000) });
   },
   adminStealth() {
     return request('/admin/stealth');

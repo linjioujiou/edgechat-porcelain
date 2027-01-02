@@ -130,11 +130,14 @@ export function createVoiceCallClient({ api, userId, onChange, onError,
       calleeId: room.otherUser.id, name: room.otherUser.displayName || room.otherUser.username || room.name, mode };
     phase = 'permission'; change();
     try {
-      const config = await api.callConfig(call.roomId);
+      const [config, mediaReady] = await Promise.all([
+        api.callConfig(call.roomId),
+        acquireMedia(epoch)
+      ]);
       if (epoch !== generation) return;
       turnAvailable = config.turnAvailable;
       if (mode === 'relay' && !turnAvailable) throw new Error('call.turnUnavailable');
-      if (!await acquireMedia(epoch)) return;
+      if (!mediaReady) return;
       phase = 'calling'; change();
       await action('start', { mode });
       if (epoch === generation) startTimers();
@@ -145,11 +148,14 @@ export function createVoiceCallClient({ api, userId, onChange, onError,
     const epoch = generation;
     phase = 'permission'; change();
     try {
-      const config = await api.callConfig(call.roomId);
+      const [config, mediaReady] = await Promise.all([
+        api.callConfig(call.roomId),
+        acquireMedia(epoch)
+      ]);
       if (epoch !== generation) return;
       turnAvailable = config.turnAvailable;
       if ((mode === 'relay' || call.mode === 'relay') && !turnAvailable) throw new Error('call.turnUnavailable');
-      if (!await acquireMedia(epoch)) return;
+      if (!mediaReady) return;
       phase = 'connecting'; change();
       await action('accept', { mode });
       if (epoch === generation) startTimers();
@@ -184,7 +190,13 @@ export function createVoiceCallClient({ api, userId, onChange, onError,
       if (epoch !== generation || event.revision !== revision) return;
       iceServers = config.iceServers;
     }
-    const current = createPeer({ iceServers, iceTransportPolicy: event.mode === 'relay' ? 'relay' : 'all' });
+    const current = createPeer({
+      iceServers,
+      iceTransportPolicy: event.mode === 'relay' ? 'relay' : 'all',
+      bundlePolicy: 'max-bundle',
+      rtcpMuxPolicy: 'require',
+      iceCandidatePoolSize: 2
+    });
     peer = current;
     stream.getTracks().forEach(track => { current.addTrack(track, stream); });
     current.onicecandidate = e => {
@@ -227,7 +239,9 @@ export function createVoiceCallClient({ api, userId, onChange, onError,
     };
     current.oniceconnectionstatechange = () => {
       if (peer !== current) return;
-      if (['failed', 'disconnected'].includes(current.iceConnectionState)) {
+      if (current.iceConnectionState === 'failed' && call?.mode === 'auto' && turnAvailable) {
+        void switchMode('relay');
+      } else if (['failed', 'disconnected'].includes(current.iceConnectionState)) {
         phase = 'connecting'; change(); connectionTimeout();
       }
     };
